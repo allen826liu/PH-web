@@ -15,6 +15,26 @@
     shipped: { cls: "s-shipped", zh: "已解决", en: "Shipped" }
   };
 
+  const STAGES = ["open", "adopted", "building", "shipped"];
+
+  function renderPipelineCounts(shownCount) {
+    const all = window.OpenPH.getAllWishes();
+    document.querySelectorAll("[data-status-count]").forEach((el) => {
+      const st = el.dataset.statusCount;
+      el.textContent = st === "all" ? all.length : all.filter((w) => w.status === st).length;
+    });
+    const countEl = document.getElementById("wish-result-count");
+    if (countEl) {
+      const t = window.OpenPH.t;
+      countEl.textContent = t(`共 ${shownCount} 条`, `${shownCount} wish${shownCount === 1 ? "" : "es"}`);
+    }
+  }
+
+  function progressHTML(status) {
+    const reached = STAGES.indexOf(status);
+    return `<span class="wish-progress" aria-hidden="true">${STAGES.map((_, i) => `<i class="${i <= reached ? "on" : ""}"></i>`).join("")}</span>`;
+  }
+
   function renderBoard() {
     const listEl = document.getElementById("board-wish-list");
     if (!listEl) return;
@@ -32,8 +52,10 @@
       items.sort((a, b) => window.OpenPH.getWishCounts(b).total - window.OpenPH.getWishCounts(a).total);
     }
 
+    renderPipelineCounts(items.length);
+
     if (!items.length) {
-      listEl.innerHTML = `<div class="sr-empty">${t("暂无记录", "No items")}</div>`;
+      listEl.innerHTML = `<div class="lib-empty"><p>${t("这一步暂时还没有痛点。", "Nothing at this stage yet.")}</p></div>`;
       return;
     }
 
@@ -56,15 +78,14 @@
 
           <div class="wish-body">
             <div class="wish-head-row">
-              <div class="wish-title">${copy.title}</div>
-              ${toolHref ? `<a class="btn btn-primary btn-xs" href="${toolHref}">${t("打开 →", "Open →")}</a>` : ""}
+              <h3 class="wish-title">${copy.title}</h3>
+              ${toolHref ? `<a class="btn btn-primary btn-xs" href="${toolHref}">${t("打开工具 →", "Open tool →")}</a>` : ""}
             </div>
-            <div class="wish-desc">${copy.desc}</div>
+            <p class="wish-desc">${copy.desc}</p>
+            ${copy.statusNote ? `<p class="wish-note"><span>${t("进展", "Progress")}</span>${copy.statusNote}</p>` : ""}
             <div class="wish-meta">
-              <span class="status-dot ${st.cls}">${st[lang]}</span>
-              <span>·</span>
+              <span class="wish-stage">${progressHTML(w.status)}<span class="status-dot ${st.cls}">${st[lang]}</span></span>
               <span>${w.grade}</span>
-              <span>·</span>
               <span>${w.time[lang]}</span>
             </div>
             ${counts.userVote === "anon" ? `

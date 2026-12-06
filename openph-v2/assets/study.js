@@ -7,69 +7,115 @@
   "use strict";
 
   let currFilter = "all";
+  let subjFilter = "all";
   let typeFilter = "all";
+  let savedOnly = false;
   let query = "";
   let activeDrawerId = null;
 
-  function renderList() {
-    const listEl = document.getElementById("study-list");
-    if (!listEl) return;
-    const lang = window.OpenPH.state.lang;
-    const t = window.OpenPH.t;
-    const bookmarks = window.OpenPH.state.bookmarks;
+  const CURRICULA = ["IB", "AP", "A-Level"];
+  const CURR_DOT = { IB: "var(--bk-teal)", AP: "var(--bk-coral)", "A-Level": "var(--bk-blue)" };
 
-    const filtered = window.OpenPH.getAllResources().filter((r) => {
+  function matchesQuery(r) {
+    if (!query.trim()) return true;
+    const hay = `${r.curriculum} ${r.subject} ${r.zh.title} ${r.zh.note} ${r.en.title} ${r.en.note}`.toLowerCase();
+    return hay.includes(query.trim().toLowerCase());
+  }
+
+  function getFiltered() {
+    const bookmarks = window.OpenPH.state.bookmarks;
+    return window.OpenPH.getAllResources().filter((r) => {
       if (currFilter !== "all" && r.curriculum !== currFilter) return false;
+      if (subjFilter !== "all" && r.subject !== subjFilter) return false;
       if (typeFilter === "internal" && r.sourceType !== "internal") return false;
       if (typeFilter === "external" && r.sourceType !== "external") return false;
-      if (typeFilter === "saved" && !bookmarks.includes(r.id)) return false;
-      if (query.trim()) {
-        const hay = `${r.curriculum} ${r.subject} ${r.zh.title} ${r.zh.note} ${r.en.title} ${r.en.note}`.toLowerCase();
-        if (!hay.includes(query.trim().toLowerCase())) return false;
-      }
-      return true;
+      if (savedOnly && !bookmarks.includes(r.id)) return false;
+      return matchesQuery(r);
     });
+  }
 
-    if (!filtered.length) {
-      listEl.innerHTML = `<div class="sr-empty" style="padding:40px 20px">${t("当前筛选下暂无资料，试试切换课程体系或搜索其他学科。", "No resources match this filter yet. Try switching curriculum or keyword.")}</div>`;
-      return;
-    }
+  function renderCurrCounts() {
+    const all = window.OpenPH.getAllResources();
+    document.querySelectorAll("[data-curr-count]").forEach((el) => {
+      const c = el.dataset.currCount;
+      el.textContent = c === "all" ? all.length : all.filter((r) => r.curriculum === c).length;
+    });
+  }
 
-    listEl.innerHTML = filtered.map((r) => {
-      const copy = r[lang];
-      const saved = bookmarks.includes(r.id);
-      const bmCount = r.bookmarks + (saved ? 1 : 0);
-      const primaryAction = r.sourceType === "internal"
-        ? `<button type="button" class="btn btn-primary btn-xs" data-read-res="${r.id}">${t("站内阅读", "Read guide")}</button>`
-        : `<a class="btn btn-secondary btn-xs" href="${r.url}" target="_blank" rel="noopener noreferrer">${t("前往外链 ↗", "Open link ↗")}</a>`;
+  function renderSubjects() {
+    const wrap = document.getElementById("study-subj-chips");
+    if (!wrap) return;
+    const t = window.OpenPH.t;
+    const pool = window.OpenPH.getAllResources().filter((r) => currFilter === "all" || r.curriculum === currFilter);
+    const counts = {};
+    pool.forEach((r) => { counts[r.subject] = (counts[r.subject] || 0) + 1; });
+    const subjects = Object.keys(counts).sort((a, b) => counts[b] - counts[a] || a.localeCompare(b));
+    if (subjFilter !== "all" && !counts[subjFilter]) subjFilter = "all";
+    wrap.innerHTML = [
+      `<button type="button" class="chip ${subjFilter === "all" ? "active" : ""}" data-subj="all">${t("全部", "All")}<span class="tab-count">${pool.length}</span></button>`,
+      ...subjects.map((sj) => `<button type="button" class="chip ${subjFilter === sj ? "active" : ""}" data-subj="${sj}">${sj}<span class="tab-count">${counts[sj]}</span></button>`)
+    ].join("");
+  }
 
-      return `
-        <article class="resource-row">
-          <div class="res-main">
-            <span class="res-badge ico-${r.tone}" aria-hidden="true">${r.glyph}</span>
-            <div class="res-body">
-              <div class="res-title-line">
-                <span class="res-title">${copy.title}</span>
-                <span class="tag ${r.sourceType === "internal" ? "tag-brand" : "tag-neutral"}">${r.sourceLabel[lang]}</span>
-              </div>
-              <p class="res-note">${copy.note}</p>
-              <div class="res-meta">
-                <span>${r.curriculum} · ${r.subject}</span>
-                <span>·</span>
-                <span>${copy.curator}</span>
-                ${bmCount > 0 ? `<span>·</span><span>${bmCount} ${t("收藏", "saved")}</span>` : ""}
-              </div>
-            </div>
+  function cardHTML(r) {
+    const lang = window.OpenPH.state.lang;
+    const t = window.OpenPH.t;
+    const copy = r[lang];
+    const saved = window.OpenPH.state.bookmarks.includes(r.id);
+    const label = (r.sourceLabel && r.sourceLabel[lang]) || "";
+    const primaryAction = r.sourceType === "internal"
+      ? `<button type="button" class="btn btn-primary btn-xs" data-read-res="${r.id}">${t("站内阅读", "Read guide")}</button>`
+      : `<a class="btn btn-secondary btn-xs" href="${r.url}" target="_blank" rel="noopener noreferrer">${t("前往外链 ↗", "Open link ↗")}</a>`;
+    return `
+      <article class="study-card">
+        <div class="study-card-top">
+          <span class="mini-cover study-cover" style="${window.OpenPH.coverStyle(r.id)}" aria-hidden="true">${r.glyph}</span>
+          <h3 class="study-card-title">${copy.title}</h3>
+        </div>
+        <p class="study-card-note">${copy.note}</p>
+        <div class="study-card-foot">
+          <div class="study-card-meta">
+            <span class="lib-label"><span class="book-dot" style="--dot:${CURR_DOT[r.curriculum] || "var(--bk-gray)"}"></span>${r.curriculum} · ${r.subject}</span>
+            <i>${label}</i>
           </div>
           <div class="res-actions">
-            <button type="button" class="bm-btn ${saved ? "saved" : ""}" data-bm="${r.id}" aria-label="${t("收藏资料", "Bookmark resource")}" aria-pressed="${saved}">
+            <button type="button" class="bm-btn ${saved ? "saved" : ""}" data-bm="${r.id}" aria-label="${t("收藏资料", "Bookmark resource")}" aria-pressed="${saved}" title="${saved ? t("取消收藏", "Remove bookmark") : t("收藏", "Bookmark")}">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="${saved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
             </button>
             ${primaryAction}
           </div>
-        </article>
-      `;
-    }).join("");
+        </div>
+      </article>`;
+  }
+
+  function renderList() {
+    const listEl = document.getElementById("study-list");
+    if (!listEl) return;
+    const t = window.OpenPH.t;
+    const filtered = getFiltered();
+
+    const countEl = document.getElementById("study-result-count");
+    if (countEl) countEl.textContent = t(`共 ${filtered.length} 份资料`, `${filtered.length} resource${filtered.length === 1 ? "" : "s"}`);
+
+    if (!filtered.length) {
+      listEl.innerHTML = `
+        <div class="lib-empty">
+          <p>${savedOnly ? t("收藏里还没有符合条件的资料。", "No bookmarks match these filters.") : t("这一格书架暂时是空的，换个体系或学科试试。", "Nothing on this shelf yet — try another curriculum or subject.")}</p>
+          <button type="button" class="btn btn-ghost btn-sm" data-clear-filters>${t("清空筛选", "Clear filters")}</button>
+        </div>`;
+    } else if (currFilter === "all") {
+      listEl.innerHTML = CURRICULA.map((c) => {
+        const items = filtered.filter((r) => r.curriculum === c);
+        if (!items.length) return "";
+        return `
+          <section class="study-group">
+            <div class="study-group-head"><span class="lib-label">${c}</span><span class="study-group-count">${items.length}</span></div>
+            <div class="study-cards">${items.map(cardHTML).join("")}</div>
+          </section>`;
+      }).join("");
+    } else {
+      listEl.innerHTML = `<div class="study-cards">${filtered.map(cardHTML).join("")}</div>`;
+    }
 
     listEl.querySelectorAll("[data-bm]").forEach((btn) => {
       btn.addEventListener("click", () => window.OpenPH.toggleBookmark(btn.dataset.bm));
@@ -77,6 +123,54 @@
     listEl.querySelectorAll("[data-read-res]").forEach((btn) => {
       btn.addEventListener("click", () => openDrawer(btn.dataset.readRes));
     });
+    const clearBtn = listEl.querySelector("[data-clear-filters]");
+    if (clearBtn) clearBtn.addEventListener("click", clearFilters);
+  }
+
+  function renderSaved() {
+    const listEl = document.getElementById("study-saved-list");
+    if (!listEl) return;
+    const lang = window.OpenPH.state.lang;
+    const t = window.OpenPH.t;
+    const bookmarks = window.OpenPH.state.bookmarks;
+    const saved = window.OpenPH.getAllResources().filter((r) => bookmarks.includes(r.id));
+    document.getElementById("study-saved-count").textContent = saved.length ? `(${saved.length})` : "";
+    listEl.innerHTML = saved.length
+      ? saved.map((r) => `
+          <li>
+            <button type="button" class="saved-item" data-open-saved="${r.id}">
+              <span class="mini-cover saved-cover" style="${window.OpenPH.coverStyle(r.id)}" aria-hidden="true">${r.glyph}</span>
+              <span class="saved-title">${r[lang].title}</span>
+            </button>
+          </li>`).join("")
+      : `<li class="saved-empty">${t("点资料卡片上的书签，就会收在这里。", "Tap the bookmark on any resource and it lands here.")}</li>`;
+    listEl.querySelectorAll("[data-open-saved]").forEach((btn) => {
+      btn.addEventListener("click", () => openDrawer(btn.dataset.openSaved));
+    });
+    const toggle = document.getElementById("study-saved-only");
+    if (toggle) toggle.checked = savedOnly;
+  }
+
+  function renderAll() {
+    renderCurrCounts();
+    renderSubjects();
+    renderList();
+    renderSaved();
+  }
+
+  function clearFilters() {
+    currFilter = "all"; subjFilter = "all"; typeFilter = "all"; savedOnly = false; query = "";
+    const input = document.getElementById("study-search-input");
+    if (input) input.value = "";
+    document.querySelectorAll("#study-curr-tabs button").forEach((b) => b.classList.toggle("active", b.dataset.curr === "all"));
+    document.querySelectorAll("#study-type-tabs button").forEach((b) => b.classList.toggle("active", b.dataset.rtype === "all"));
+    renderAll();
+    syncSegs();
+  }
+
+  function syncSegs() {
+    if (!window.OpenPH.syncSegmented) return;
+    document.querySelectorAll("#study-curr-tabs, #study-type-tabs").forEach((seg) => window.OpenPH.syncSegmented(seg, false));
   }
 
   function openDrawer(resId) {
@@ -138,7 +232,9 @@
   function initStudy() {
     if (!document.getElementById("study-list")) return;
     currFilter = "all";
+    subjFilter = "all";
     typeFilter = "all";
+    savedOnly = false;
     query = "";
     activeDrawerId = null;
 
@@ -146,7 +242,17 @@
       const btn = e.target.closest("button");
       if (!btn) return;
       currFilter = btn.dataset.curr;
+      subjFilter = "all";
       document.querySelectorAll("#study-curr-tabs button").forEach((b) => b.classList.toggle("active", b === btn));
+      renderSubjects();
+      renderList();
+    });
+
+    document.getElementById("study-subj-chips").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-subj]");
+      if (!btn) return;
+      subjFilter = btn.dataset.subj;
+      renderSubjects();
       renderList();
     });
 
@@ -155,6 +261,11 @@
       if (!btn) return;
       typeFilter = btn.dataset.rtype;
       document.querySelectorAll("#study-type-tabs button").forEach((b) => b.classList.toggle("active", b === btn));
+      renderList();
+    });
+
+    document.getElementById("study-saved-only").addEventListener("change", (e) => {
+      savedOnly = e.target.checked;
       renderList();
     });
 
@@ -220,11 +331,11 @@
     });
 
     window.OpenPH.setActiveRender(() => {
-      renderList();
+      renderAll();
       if (activeDrawerId && drawer.classList.contains("open")) openDrawer(activeDrawerId);
     });
 
-    renderList();
+    renderAll();
 
     const openId = new URLSearchParams(window.location.search).get("open");
     if (openId) openDrawer(openId);

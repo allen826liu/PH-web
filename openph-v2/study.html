@@ -12,6 +12,7 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/library.css">
 </head>
 <body data-page="study" data-default-lang="zh">
 
@@ -43,33 +44,64 @@
 
   <main>
     <div class="wrap">
-      <section class="page-head">
-        <h1 data-zh="学习资料" data-en="Study Hub">学习资料</h1>
-        <button type="button" class="btn btn-primary btn-sm" id="btn-submit-resource" data-zh="+ 投稿" data-en="+ Submit">+ 投稿</button>
+      <section class="page-head page-head-lib">
+        <div>
+          <h1 data-zh="学习资料" data-en="Study Hub">学习资料</h1>
+          <p class="page-sub" data-zh="学长整理的讲义，和在国内能直接打开的好外链。" data-en="Guides written by upperclassmen, plus great links that open fine in China.">学长整理的讲义，和在国内能直接打开的好外链。</p>
+        </div>
       </section>
 
-      <div class="filter-bar">
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-          <div class="segmented" id="study-curr-tabs" role="tablist" aria-label="Curriculum">
-            <button type="button" class="active" data-curr="all" data-zh="全部" data-en="All">全部</button>
-            <button type="button" data-curr="IB">IB</button>
-            <button type="button" data-curr="AP">AP</button>
-            <button type="button" data-curr="A-Level">A-Level</button>
+      <div class="lib-layout">
+        <div class="lib-main">
+          <div class="filter-step">
+            <div class="step-label"><span class="step-num">1</span><span data-zh="课程体系" data-en="Curriculum">课程体系</span></div>
+            <div class="segmented seg-lg" id="study-curr-tabs" role="tablist" aria-label="Curriculum">
+              <button type="button" class="active" data-curr="all"><span data-zh="全部" data-en="All">全部</span><span class="tab-count" data-curr-count="all"></span></button>
+              <button type="button" data-curr="IB">IB<span class="tab-count" data-curr-count="IB"></span></button>
+              <button type="button" data-curr="AP">AP<span class="tab-count" data-curr-count="AP"></span></button>
+              <button type="button" data-curr="A-Level">A-Level<span class="tab-count" data-curr-count="A-Level"></span></button>
+            </div>
           </div>
-          <div class="segmented" id="study-type-tabs" role="tablist" aria-label="Source">
-            <button type="button" class="active" data-rtype="all" data-zh="全部" data-en="All">全部</button>
-            <button type="button" data-rtype="internal" data-zh="站内" data-en="In-Site">站内</button>
-            <button type="button" data-rtype="external" data-zh="外链" data-en="Links">外链</button>
-            <button type="button" data-rtype="saved" data-zh="收藏" data-en="Saved">收藏</button>
-          </div>
-        </div>
-        <div class="inline-search">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" style="color:var(--ink-3)"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-          <input id="study-search-input" type="search" data-ph-zh="筛学科或关键词" data-ph-en="Filter" placeholder="筛学科或关键词" aria-label="Filter">
-        </div>
-      </div>
 
-      <div class="resource-group" id="study-list"></div>
+          <div class="filter-step">
+            <div class="step-label"><span class="step-num">2</span><span data-zh="学科" data-en="Subject">学科</span></div>
+            <div class="subj-row">
+              <div class="chip-row subj-chips" id="study-subj-chips" role="tablist" aria-label="Subject"></div>
+              <div class="inline-search">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" style="color:var(--ink-3)"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+                <input id="study-search-input" type="search" data-ph-zh="搜标题或关键词" data-ph-en="Search titles or keywords" placeholder="搜标题或关键词" aria-label="Search">
+              </div>
+            </div>
+          </div>
+
+          <div class="result-head">
+            <span class="result-count" id="study-result-count"></span>
+            <div class="segmented seg-sm" id="study-type-tabs" role="tablist" aria-label="Source">
+              <button type="button" class="active" data-rtype="all" data-zh="全部来源" data-en="All sources">全部来源</button>
+              <button type="button" data-rtype="internal" data-zh="站内" data-en="In-site">站内</button>
+              <button type="button" data-rtype="external" data-zh="外链" data-en="Links">外链</button>
+            </div>
+          </div>
+
+          <div id="study-list"></div>
+        </div>
+
+        <aside class="lib-aside" aria-label="My shelf">
+          <section class="aside-block">
+            <div class="aside-label"><span data-zh="我的收藏" data-en="My bookmarks">我的收藏</span> <span id="study-saved-count"></span></div>
+            <ul class="saved-list" id="study-saved-list"></ul>
+            <label class="aside-toggle">
+              <input type="checkbox" id="study-saved-only">
+              <span data-zh="列表里只看收藏" data-en="Show only bookmarks">列表里只看收藏</span>
+            </label>
+          </section>
+          <section class="aside-block">
+            <h2 class="aside-title" data-zh="有好资料？" data-en="Know a great resource?">有好资料？</h2>
+            <p class="aside-text" data-zh="推荐讲义或外链，审核后上架。需要用 PH 学校邮箱登录。" data-en="Recommend a guide or link — it goes live after review. Requires a PH school email.">推荐讲义或外链，审核后上架。需要用 PH 学校邮箱登录。</p>
+            <button type="button" class="btn btn-primary btn-sm aside-cta" id="btn-submit-resource" data-zh="+ 投稿" data-en="+ Submit">+ 投稿</button>
+          </section>
+        </aside>
+      </div>
     </div>
   </main>
 
