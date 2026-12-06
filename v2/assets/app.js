@@ -475,7 +475,7 @@
         const href = item.href ? item.href : (item.workbenchTab ? `index.html?tool=${item.workbenchTab}#workbench` : "index.html#tools");
         html += `<a class="sr-item" href="${href}" data-sr-tool="${item.workbenchTab || ""}">
           <div class="sr-item-l">
-            <span class="tool-ico ico-${item.tone}" style="width:30px;height:30px;border-radius:9px;font-size:12px">${item.glyph}</span>
+            <span class="mini-cover" style="${coverStyle(item.id)}" aria-hidden="true">${item.glyph}</span>
             <div style="min-width:0">
               <div class="sr-item-title">${copy.name}</div>
               <div class="sr-item-sub">${copy.desc}</div>
@@ -492,7 +492,7 @@
         const copy = item[state.lang];
         html += `<a class="sr-item" href="study.html?open=${item.id}">
           <div class="sr-item-l">
-            <span class="res-badge ico-${item.tone}" style="width:30px;height:30px;border-radius:9px;font-size:11px">${item.glyph}</span>
+            <span class="mini-cover" style="${coverStyle(item.id)}" aria-hidden="true">${item.glyph}</span>
             <div style="min-width:0">
               <div class="sr-item-title">${copy.title}</div>
               <div class="sr-item-sub">${item.curriculum} · ${item.subject} · ${item.sourceLabel[state.lang]}</div>
@@ -865,6 +865,38 @@
     });
   }
 
+  /* ---------- Library covers (tools & resources drawn as books) ---------- */
+  const COVER_RECIPES = [
+    { c1: "#9DBCEB", c2: "#D7DFDC", c3: "#EEF2F1", band: "12.5%", ink: "rgba(20,20,20,0.5)" },
+    { c1: "#E07C55", c2: "#E8838A", c3: "#F4B9A8", band: "14%", ink: "rgba(255,255,255,0.92)" },
+    { c1: "#E9BC7A", c2: "#EADCC6", c3: "#F2C98C", band: "50%", ink: "rgba(20,20,20,0.5)" },
+    { c1: "#C3B2EE", c2: "#E7DCF7", c3: "#A89AE6", band: "6.25%", ink: "rgba(255,255,255,0.92)" },
+    { c1: "#6FA58F", c2: "#CFE2D7", c3: "#F2E28A", band: "20%", ink: "rgba(20,20,20,0.5)" },
+    { c1: "#F2E28A", c2: "#EFB3C0", c3: "#FBF3CF", band: "16.66%", ink: "rgba(20,20,20,0.5)" },
+    { c1: "#4A8FD6", c2: "#BED3EC", c3: "#E8F0F9", band: "10%", ink: "rgba(255,255,255,0.92)" }
+  ];
+  const COVER_BY_ID = {
+    "score-planner": 4,
+    "schedule-checker": 0,
+    "study-quick": 2,
+    "ee-ia-tracker": 1,
+    "club-fair-map": 5,
+    "formula-cards": 3
+  };
+  function coverRecipe(id) {
+    let i = COVER_BY_ID[id];
+    if (i === undefined) {
+      let h = 0;
+      for (const ch of String(id)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+      i = h % COVER_RECIPES.length;
+    }
+    return COVER_RECIPES[i];
+  }
+  function coverStyle(id) {
+    const r = coverRecipe(id);
+    return `--c1:${r.c1};--c2:${r.c2};--c3:${r.c3};--band:${r.band};--cover-ink:${r.ink}`;
+  }
+
   /* ---------- Public API ---------- */
   window.OpenPH = {
     state,
@@ -882,6 +914,8 @@
     renderSearchMarkup,
     navigateTo,
     syncSegmented,
+    coverRecipe,
+    coverStyle,
     registerPage(name, initFn) {
       pageRegistry[name] = initFn;
     },

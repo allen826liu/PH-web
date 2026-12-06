@@ -25,43 +25,88 @@
   src: url("./fonts/inter-latin-600-normal.woff2") format("woff2");
 }
 
+/* Library serif faces (SIL OFL, self-hosted — see fonts/LICENSE-*.txt) */
+@font-face {
+  font-family: "Marcellus";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("./fonts/marcellus-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "EB Garamond";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("./fonts/eb-garamond-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "EB Garamond";
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  src: url("./fonts/eb-garamond-latin-400-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "EB Garamond";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("./fonts/eb-garamond-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "EB Garamond";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("./fonts/eb-garamond-latin-600-normal.woff2") format("woff2");
+}
+
+/* ==========================================================================
+   Library Paper — light
+   ========================================================================== */
 :root {
   color-scheme: light;
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter",
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text",
     "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
-  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter",
-    "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  /* Book titles & section heads: Garamond for Latin, Song for CJK */
+  --font-display: "EB Garamond", "Songti SC", STSong, "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+  /* Big library caps & numerals */
+  --font-title: "Marcellus", "Songti SC", STSong, "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
   --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Surfaces — Pure Apple White + Soft Recessed Mist */
-  --bg-canvas: #FFFFFF;
-  --bg-surface: #F5F6F5;
-  --bg-elevated: #FFFFFF;
-  --bg-subtle: #EFF1F0;
-  --bg-hover: #E6EAE8;
-  --bg-glass: rgba(255, 255, 255, 0.82);
-  --bg-glass-strong: rgba(255, 255, 255, 0.92);
-  --bg-contrast: #101614;
+  /* Paper surfaces */
+  --bg-canvas: #F8F7F3;
+  --bg-surface: #EFEDE7;
+  --bg-elevated: #FFFDF8;
+  --bg-subtle: #ECEAE3;
+  --bg-hover: #E4E1D9;
+  --bg-glass: rgba(248, 247, 243, 0.94);
+  --bg-glass-strong: rgba(248, 247, 243, 0.96);
+  --bg-contrast: #141414;
   --bg-contrast-soft: rgba(255, 255, 255, 0.06);
 
   /* Ink */
-  --ink-1: #1D1D1F;
-  --ink-2: #6E6E73;
-  --ink-3: #8E8E93;
-  --ink-inv: #F5F5F7;
-  --ink-inv-2: #A1A1A6;
+  --ink-1: #141414;
+  --ink-2: #5E5A53;
+  --ink-3: #8C877E;
+  --ink-inv: #F8F7F3;
+  --ink-inv-2: #B9B4AA;
 
-  /* Hairlines */
-  --line-1: rgba(0, 0, 0, 0.065);
-  --line-2: rgba(0, 0, 0, 0.12);
-  --line-glass: rgba(0, 0, 0, 0.06);
+  /* Hairlines & solid ink rules */
+  --line-1: rgba(20, 20, 20, 0.10);
+  --line-2: rgba(20, 20, 20, 0.22);
+  --line-glass: rgba(20, 20, 20, 0.10);
+  --rule: #141414;
 
-  /* Brand & Restraint Accents */
+  /* Brand (school green) & accents */
   --brand: #136B4A;
   --brand-hover: #0E563B;
   --brand-fg: #FFFFFF;
-  --brand-soft: rgba(19, 107, 74, 0.09);
-  --brand-soft-strong: rgba(19, 107, 74, 0.15);
+  --brand-soft: rgba(19, 107, 74, 0.10);
+  --brand-soft-strong: rgba(19, 107, 74, 0.16);
+  --mint: #5FD4A4;
+  --mint-ring: 0 0 0 2px #5FD4A4, 0 0 0 4px rgba(95, 212, 164, 0.22);
 
   --signal: #E06316;
   --signal-text: #B84D0B;
@@ -76,73 +121,100 @@
   --danger: #D13438;
   --danger-soft: rgba(209, 52, 56, 0.10);
 
-  /* Shadows — Minimal, whisper-quiet */
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
-  --shadow-sm: 0 2px 10px -2px rgba(0, 0, 0, 0.06);
-  --shadow-md: 0 12px 32px -12px rgba(0, 0, 0, 0.10);
-  --shadow-lg: 0 24px 64px -20px rgba(0, 0, 0, 0.22);
-  --shadow-dock: 0 10px 30px -6px rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(0, 0, 0, 0.06);
+  /* Book palette (from the shelf illustration) */
+  --bk-teal: #4E8B76;
+  --bk-coral: #E8735A;
+  --bk-blue: #4A8FD6;
+  --bk-yellow: #F2E28A;
+  --bk-pink: #DE6A7E;
+  --bk-blush: #F3D3DA;
+  --bk-lavender: #B7A6E8;
+  --bk-gray: #D9D9D6;
+  --bk-page: #FFFFFF;
+  --bk-stroke: #141414;
 
-  /* Optical Radii */
-  --r-xl: 22px;
-  --r-lg: 16px;
-  --r-md: 12px;
-  --r-sm: 9px;
+  /* Shadows — almost none; layers come from ink rules */
+  --shadow-xs: 0 1px 0 rgba(20, 20, 20, 0.06);
+  --shadow-sm: 0 2px 8px -4px rgba(20, 20, 20, 0.12);
+  --shadow-md: 0 10px 28px -14px rgba(20, 20, 20, 0.22);
+  --shadow-lg: 0 20px 50px -20px rgba(20, 20, 20, 0.30);
+  --shadow-dock: 0 8px 24px -8px rgba(20, 20, 20, 0.22), 0 0 0 1px rgba(20, 20, 20, 0.14);
+
+  /* Radii — paper corners */
+  --r-xl: 10px;
+  --r-lg: 8px;
+  --r-md: 6px;
+  --r-sm: 5px;
   --r-pill: 999px;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --max-w: 1020px;
-  --nav-h: 52px;
+  --max-w: 1080px;
+  --nav-h: 56px;
 }
 
-/* Night Study Obsidian */
+/* Library Paper — night reading */
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg-canvas: #0A0D0C;
-  --bg-surface: #131917;
-  --bg-elevated: #171F1C;
-  --bg-subtle: #1B2320;
-  --bg-hover: #232D29;
-  --bg-glass: rgba(10, 13, 12, 0.80);
-  --bg-glass-strong: rgba(18, 24, 22, 0.92);
-  --bg-contrast: #131B18;
-  --bg-contrast-soft: rgba(255, 255, 255, 0.05);
+  --bg-canvas: #1A1917;
+  --bg-surface: #24231F;
+  --bg-elevated: #201F1C;
+  --bg-subtle: #2A2925;
+  --bg-hover: #33312C;
+  --bg-glass: rgba(26, 25, 23, 0.94);
+  --bg-glass-strong: rgba(32, 31, 28, 0.96);
+  --bg-contrast: #EDEAE3;
+  --bg-contrast-soft: rgba(0, 0, 0, 0.05);
 
-  --ink-1: #F2F5F3;
-  --ink-2: #98A59E;
-  --ink-3: #66736C;
-  --ink-inv: #F2F5F3;
-  --ink-inv-2: #98A59E;
+  --ink-1: #EDEAE3;
+  --ink-2: #A9A398;
+  --ink-3: #7A756C;
+  --ink-inv: #1A1917;
+  --ink-inv-2: #5E5A53;
 
-  --line-1: rgba(255, 255, 255, 0.07);
-  --line-2: rgba(255, 255, 255, 0.13);
-  --line-glass: rgba(255, 255, 255, 0.07);
+  --line-1: rgba(237, 234, 227, 0.10);
+  --line-2: rgba(237, 234, 227, 0.24);
+  --line-glass: rgba(237, 234, 227, 0.10);
+  --rule: #EDEAE3;
 
-  --brand: #3ED190;
-  --brand-hover: #56DFA1;
-  --brand-fg: #061A11;
-  --brand-soft: rgba(62, 209, 144, 0.12);
-  --brand-soft-strong: rgba(62, 209, 144, 0.20);
+  --brand: #5FC79A;
+  --brand-hover: #77D4AB;
+  --brand-fg: #0E1A14;
+  --brand-soft: rgba(95, 199, 154, 0.13);
+  --brand-soft-strong: rgba(95, 199, 154, 0.22);
+  --mint: #5FD4A4;
+  --mint-ring: 0 0 0 2px #5FD4A4, 0 0 0 4px rgba(95, 212, 164, 0.18);
 
-  --signal: #FF944D;
-  --signal-text: #FFA86B;
-  --signal-soft: rgba(255, 148, 77, 0.14);
+  --signal: #F29A5E;
+  --signal-text: #F4AD7C;
+  --signal-soft: rgba(242, 154, 94, 0.14);
 
-  --indigo: #948DFF;
-  --indigo-soft: rgba(148, 141, 255, 0.15);
+  --indigo: #A39CF0;
+  --indigo-soft: rgba(163, 156, 240, 0.15);
 
-  --slate: #82B6D6;
-  --slate-soft: rgba(130, 182, 214, 0.14);
+  --slate: #93B9D2;
+  --slate-soft: rgba(147, 185, 210, 0.14);
 
-  --danger: #FF6B70;
-  --danger-soft: rgba(255, 107, 112, 0.14);
+  --danger: #FF7B7F;
+  --danger-soft: rgba(255, 123, 127, 0.14);
 
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-sm: 0 4px 16px -4px rgba(0, 0, 0, 0.5);
-  --shadow-md: 0 16px 40px -12px rgba(0, 0, 0, 0.65);
-  --shadow-lg: 0 28px 72px -18px rgba(0, 0, 0, 0.8);
-  --shadow-dock: 0 14px 36px -6px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.10);
+  /* Books, ~15% desaturated for night reading */
+  --bk-teal: #5B8A7A;
+  --bk-coral: #D67A66;
+  --bk-blue: #5A8DC4;
+  --bk-yellow: #DCD08F;
+  --bk-pink: #C9707F;
+  --bk-blush: #D9BDC3;
+  --bk-lavender: #A99DD6;
+  --bk-gray: #BDBCB8;
+  --bk-page: #EDEAE3;
+  --bk-stroke: #0E0D0C;
+
+  --shadow-xs: 0 1px 0 rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 4px 14px -6px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 14px 36px -14px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
+  --shadow-dock: 0 10px 30px -8px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(237, 234, 227, 0.14);
 }
 
 /* ---------- Reset ---------- */

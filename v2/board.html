@@ -12,6 +12,7 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/library.css">
 </head>
 <body data-page="board" data-default-lang="zh">
 
@@ -43,30 +44,81 @@
 
   <main>
     <div class="wrap">
-      <section class="page-head">
+      <section class="page-head page-head-lib">
         <div>
           <h1 data-zh="许愿池" data-en="Campus Wishes">许愿池</h1>
-          <p class="micro-note" data-zh="免登录可投票 · 仅校内认证票计入社团立项" data-en="Free voting · Only verified student votes count toward sprint selection">免登录可投票 · 仅校内认证票计入社团立项</p>
+          <p class="page-sub" data-zh="校园里不顺手的事写下来；票数高的，由学生社团做成工具。" data-en="Write down what's annoying on campus — the most-voted wishes get built into tools by student clubs.">校园里不顺手的事写下来；票数高的，由学生社团做成工具。</p>
         </div>
-        <button type="button" class="btn btn-primary btn-sm" id="btn-submit-wish" data-zh="+ 提痛点" data-en="+ Submit">+ 提痛点</button>
       </section>
 
-      <div class="filter-bar">
-        <div class="segmented" id="wish-status-tabs" role="tablist" aria-label="Status">
-          <button type="button" class="active" data-status="all" data-zh="全部" data-en="All">全部</button>
-          <button type="button" data-status="open" data-zh="待认领" data-en="Open">待认领</button>
-          <button type="button" data-status="adopted" data-zh="已立项" data-en="Adopted">已立项</button>
-          <button type="button" data-status="building" data-zh="开发中" data-en="Building">开发中</button>
-          <button type="button" data-status="shipped" data-zh="已解决" data-en="Shipped">已解决</button>
-        </div>
-        <select class="select-clean" id="wish-sort" style="height:34px;width:auto;font-size:13px" aria-label="Sort">
-          <option value="verified" data-zh="按认证票" data-en="Verified votes">按认证票</option>
-          <option value="total" data-zh="按总热度" data-en="Total votes">按总热度</option>
-          <option value="newest" data-zh="最新" data-en="Newest">最新</option>
-        </select>
-      </div>
+      <div class="lib-layout">
+        <div class="lib-main">
+          <div class="pipeline" id="wish-status-tabs" role="tablist" aria-label="Status">
+            <button type="button" class="pipe-stage pipe-all active" data-status="all">
+              <span class="pipe-count" data-status-count="all"></span>
+              <span class="pipe-name" data-zh="全部" data-en="All">全部</span>
+            </button>
+            <span class="pipe-divider" aria-hidden="true"></span>
+            <button type="button" class="pipe-stage" data-status="open">
+              <span class="pipe-count" data-status-count="open"></span>
+              <span class="pipe-name status-dot s-open" data-zh="待认领" data-en="Open">待认领</span>
+            </button>
+            <span class="pipe-arrow" aria-hidden="true">→</span>
+            <button type="button" class="pipe-stage" data-status="adopted">
+              <span class="pipe-count" data-status-count="adopted"></span>
+              <span class="pipe-name status-dot s-adopted" data-zh="已立项" data-en="Adopted">已立项</span>
+            </button>
+            <span class="pipe-arrow" aria-hidden="true">→</span>
+            <button type="button" class="pipe-stage" data-status="building">
+              <span class="pipe-count" data-status-count="building"></span>
+              <span class="pipe-name status-dot s-building" data-zh="开发中" data-en="Building">开发中</span>
+            </button>
+            <span class="pipe-arrow" aria-hidden="true">→</span>
+            <button type="button" class="pipe-stage" data-status="shipped">
+              <span class="pipe-count" data-status-count="shipped"></span>
+              <span class="pipe-name status-dot s-shipped" data-zh="已解决" data-en="Shipped">已解决</span>
+            </button>
+          </div>
 
-      <div class="wish-group" id="board-wish-list"></div>
+          <div class="result-head">
+            <span class="result-count" id="wish-result-count"></span>
+            <label class="sort-pick">
+              <span class="lib-label" data-zh="排序" data-en="Sort">排序</span>
+              <select class="select-clean" id="wish-sort" aria-label="Sort">
+                <option value="verified" data-zh="按认证票" data-en="Verified votes">按认证票</option>
+                <option value="total" data-zh="按总热度" data-en="Total votes">按总热度</option>
+                <option value="newest" data-zh="最新" data-en="Newest">最新</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="wish-group wish-list-roomy" id="board-wish-list"></div>
+        </div>
+
+        <aside class="lib-aside" aria-label="How it works">
+          <section class="aside-block">
+            <div class="aside-label" data-zh="怎么运作" data-en="How it works">怎么运作</div>
+            <ol class="how-steps">
+              <li><b data-zh="提出痛点" data-en="Post a wish">提出痛点</b><span data-zh="写下一件校园里不顺手的事。" data-en="Describe something on campus that's a hassle.">写下一件校园里不顺手的事。</span></li>
+              <li><b data-zh="同学投票" data-en="Students vote">同学投票</b><span data-zh="认同就点 ▲，票越多越靠前。" data-en="Tap ▲ if you agree — top votes rise.">认同就点 ▲，票越多越靠前。</span></li>
+              <li><b data-zh="社团立项" data-en="A club adopts it">社团立项</b><span data-zh="高票痛点由学生社团认领开发。" data-en="Student clubs pick up the top wishes.">高票痛点由学生社团认领开发。</span></li>
+              <li><b data-zh="做成工具上线" data-en="It ships">做成工具上线</b><span data-zh="上线后会出现在首页书架上。" data-en="Finished tools land on the home shelf.">上线后会出现在首页书架上。</span></li>
+            </ol>
+          </section>
+          <section class="aside-block">
+            <div class="aside-label" data-zh="投票规则" data-en="Voting">投票规则</div>
+            <ul class="vote-legend">
+              <li><span class="legend-btn legend-anon">▲</span><span data-zh="不登录也能投，先记为普通票。" data-en="Anyone can vote without signing in.">不登录也能投，先记为普通票。</span></li>
+              <li><span class="legend-btn legend-verified">▲</span><span data-zh="用 PH 邮箱登录后变成认证票，只有认证票计入立项。" data-en="Sign in with a PH email to make it verified — only verified votes count toward adoption.">用 PH 邮箱登录后变成认证票，只有认证票计入立项。</span></li>
+            </ul>
+          </section>
+          <section class="aside-block">
+            <h2 class="aside-title" data-zh="有不顺手的事？" data-en="Something bugging you?">有不顺手的事？</h2>
+            <p class="aside-text" data-zh="提之前先在左边找找，有人提过就投一票。" data-en="Check the list first — if someone already posted it, just vote.">提之前先在左边找找，有人提过就投一票。</p>
+            <button type="button" class="btn btn-primary btn-sm aside-cta" id="btn-submit-wish" data-zh="+ 提痛点" data-en="+ Post a wish">+ 提痛点</button>
+          </section>
+        </aside>
+      </div>
     </div>
   </main>
 

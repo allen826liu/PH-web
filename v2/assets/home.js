@@ -86,7 +86,22 @@
     });
   }
 
-  /* ---------- 2. App-Store Style Clean Tool Rows ---------- */
+  /* ---------- 2. Tool Shelf (each tool is a book) ---------- */
+  const CURR_DOT = {
+    IB: "var(--bk-teal)",
+    AP: "var(--bk-coral)",
+    "A-Level": "var(--bk-blue)",
+    GPA: "var(--bk-yellow)"
+  };
+
+  function bookByline(tool, t) {
+    const curr = tool.tags.filter((tag) => CURR_DOT[tag]);
+    const parts = curr.length
+      ? curr.map((tag) => `<span class="lib-label">${tag}</span><span class="book-dot" style="--dot:${CURR_DOT[tag]}"></span>`).join("")
+      : `<span class="lib-label">${t("全校", "All students")}</span><span class="book-dot" style="--dot:var(--bk-gray)"></span>`;
+    return `<div class="book-byline"><i>${t("适用", "for")}</i>${parts}</div>`;
+  }
+
   function renderToolDock() {
     const grid = document.getElementById("tool-dock-grid");
     if (!grid) return;
@@ -97,37 +112,41 @@
       return activeToolFilter === "all" || tool.tags.includes(activeToolFilter);
     });
 
+    if (!list.length) {
+      grid.innerHTML = `<div class="book-empty">${t("这一格书架暂时是空的", "This shelf is empty for now")}</div>`;
+      updateShelfArrows();
+      return;
+    }
+
     grid.innerHTML = list.map((tool) => {
       const copy = tool[lang];
       const nudged = window.OpenPH.state.nudges.includes(tool.id);
       const nudgeCount = tool.nudges + (nudged ? 1 : 0);
-      const sub = tool.live
-        ? (tool.verifiedUsers > 0 ? t(`${tool.verifiedUsers} 人用过`, `${tool.verifiedUsers} users`) : copy.desc)
+      const status = tool.live
+        ? (tool.verifiedUsers > 0 ? t(`${tool.verifiedUsers} 人用过`, `${tool.verifiedUsers} users`) : copy.badge)
         : copy.badge;
 
-      const rightPill = tool.live
-        ? `<span class="tool-pill is-live">${t("打开", "Open")}</span>`
-        : `<button type="button" class="tool-pill nudge-btn ${nudged ? "nudged" : ""}" data-nudge="${tool.id}">▲ ${nudgeCount}</button>`;
+      const action = tool.live
+        ? `<span class="book-open">${t("打开", "Open")}</span>`
+        : `<button type="button" class="tool-pill nudge-btn ${nudged ? "nudged" : ""}" data-nudge="${tool.id}" aria-pressed="${nudged}" title="${t("我也想要", "I want this")}">▲ ${nudgeCount}</button>`;
+
+      const inner = `
+        <div class="book-cover" style="${window.OpenPH.coverStyle(tool.id)}">
+          <span class="book-glyph" aria-hidden="true">${tool.glyph}</span>
+          ${tool.live ? "" : `<span class="book-ribbon">${t("即将上架", "SOON")}</span>`}
+        </div>
+        <div class="book-title">${copy.name}</div>
+        ${bookByline(tool, t)}
+        <div class="book-foot">
+          <span class="book-status">${status}</span>
+          ${action}
+        </div>`;
 
       if (tool.href) {
-        return `<a class="tool-row" href="${tool.href}">
-          <span class="tool-ico ico-${tool.tone}" aria-hidden="true">${tool.glyph}</span>
-          <div class="tool-text">
-            <div class="tool-title">${copy.name}</div>
-            <div class="tool-sub">${sub}</div>
-          </div>
-          ${rightPill}
-        </a>`;
+        return `<a class="book" href="${tool.href}" title="${copy.desc}">${inner}</a>`;
       }
-
-      return `<div class="tool-row" data-tool-card="${tool.workbenchTab || ""}" role="${tool.workbenchTab ? "button" : "article"}" tabindex="${tool.workbenchTab ? "0" : "-1"}" style="${tool.workbenchTab ? "cursor:pointer" : ""}">
-        <span class="tool-ico ico-${tool.tone}" aria-hidden="true">${tool.glyph}</span>
-        <div class="tool-text">
-          <div class="tool-title">${copy.name}</div>
-          <div class="tool-sub">${sub}</div>
-        </div>
-        ${rightPill}
-      </div>`;
+      const clickable = Boolean(tool.workbenchTab);
+      return `<div class="book ${tool.live ? "" : "is-soon"}" data-tool-card="${tool.workbenchTab || ""}" role="${clickable ? "button" : "article"}" tabindex="${clickable ? "0" : "-1"}" title="${copy.desc}">${inner}</div>`;
     }).join("");
 
     grid.querySelectorAll("[data-tool-card]").forEach((card) => {
@@ -145,10 +164,35 @@
 
     grid.querySelectorAll("[data-nudge]").forEach((btn) => {
       btn.addEventListener("click", (e) => {
+        e.preventDefault();
         e.stopPropagation();
         window.OpenPH.toggleNudge(btn.dataset.nudge);
       });
     });
+
+    updateShelfArrows();
+  }
+
+  function updateShelfArrows() {
+    const grid = document.getElementById("tool-dock-grid");
+    if (!grid) return;
+    const max = grid.scrollWidth - grid.clientWidth;
+    document.querySelectorAll("[data-shelf-scroll]").forEach((btn) => {
+      const dir = Number(btn.dataset.shelfScroll);
+      btn.disabled = max <= 2 || (dir < 0 ? grid.scrollLeft <= 2 : grid.scrollLeft >= max - 2);
+    });
+  }
+
+  function initShelfArrows() {
+    const grid = document.getElementById("tool-dock-grid");
+    if (!grid) return;
+    document.querySelectorAll("[data-shelf-scroll]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        grid.scrollBy({ left: Number(btn.dataset.shelfScroll) * grid.clientWidth * 0.75, behavior: "smooth" });
+      });
+    });
+    grid.addEventListener("scroll", () => requestAnimationFrame(updateShelfArrows), { passive: true });
+    window.addEventListener("resize", updateShelfArrows, { passive: true });
   }
 
   function initFilterChips() {
@@ -437,7 +481,7 @@
     });
   }
 
-  /* ---------- 4. Study Shelves (Pure Typographic Columns) ---------- */
+  /* ---------- 4. Study Catalog (library index table) ---------- */
   function renderStudyShelves() {
     const container = document.getElementById("home-study-shelves");
     if (!container) return;
@@ -445,29 +489,30 @@
     const t = window.OpenPH.t;
     const all = window.OpenPH.getAllResources();
 
-    const groups = [
-      { title: "IB", items: all.filter((r) => r.curriculum === "IB") },
-      { title: "AP", items: all.filter((r) => r.curriculum === "AP") },
-      { title: "A-Level", items: all.filter((r) => r.curriculum === "A-Level") },
-      { title: t("热门", "Popular"), items: [...all].sort((a, b) => b.bookmarks - a.bookmarks) }
-    ];
+    const rows = ["IB", "AP", "A-Level"]
+      .flatMap((c) => all.filter((r) => r.curriculum === c).slice(0, 2));
 
-    container.innerHTML = groups.map((g) => `
-      <div class="shelf-col">
-        <div class="shelf-head">${g.title}</div>
-        <div class="shelf-items">
-          ${g.items.slice(0, 3).map((r) => `
-            <a class="shelf-link" href="study.html?open=${r.id}">
-              <span>${r[lang].title}</span>
-              <small>${r.sourceType === "internal" ? "·" : "↗"}</small>
-            </a>
-          `).join("")}
-        </div>
+    container.innerHTML = `
+      <div class="catalog-head">
+        <span>${t("体系", "System")}</span>
+        <span>${t("标题", "Title")}</span>
+        <span class="col-system">${t("学科", "Subject")}</span>
+        <span class="col-source">${t("来源", "Source")}</span>
+        <span></span>
       </div>
-    `).join("");
+      ${rows.map((r) => `
+        <a class="catalog-row is-link" href="study.html?open=${r.id}">
+          <span class="catalog-dots" title="${r.curriculum}"><span class="book-dot" style="--dot:${CURR_DOT[r.curriculum] || "var(--bk-gray)"}"></span><span class="lib-label">${r.curriculum === "A-Level" ? "AL" : r.curriculum}</span></span>
+          <span class="catalog-title">${r[lang].title}</span>
+          <span class="catalog-cell col-system">${r.subject || ""}</span>
+          <span class="catalog-cell muted col-source">${(r.sourceLabel && r.sourceLabel[lang]) || ""}</span>
+          <span class="catalog-cell muted">${r.sourceType === "internal" ? "·" : "↗"}</span>
+        </a>
+      `).join("")}
+    `;
   }
 
-  /* ---------- 5. Home Wishes (Compact iOS Grouped List) ---------- */
+  /* ---------- 5. Home Wishes (library index table) ---------- */
   function renderHomeWishes() {
     const container = document.getElementById("home-wish-list");
     if (!container) return;
@@ -484,38 +529,45 @@
       building: { cls: "s-building", zh: "开发中", en: "Building" }
     };
 
-    container.innerHTML = wishes.map((w) => {
-      const counts = window.OpenPH.getWishCounts(w);
-      const st = statusLabel[w.status] || statusLabel.open;
-      const btnCls = counts.userVote === "verified" ? "voted-verified" : (counts.userVote === "anon" ? "voted-anon" : "");
-      return `
-        <article class="wish-item">
-          <div class="vote-col">
-            <button type="button" class="vote-btn ${btnCls}" data-vote="${w.id}" aria-pressed="${Boolean(counts.userVote)}">
-              <span style="font-size:10px;line-height:1">▲</span>
-              <span class="vote-num">${counts.verified}</span>
-            </button>
-            ${counts.anon > 0 ? `<span class="vote-split">+${counts.anon}</span>` : ""}
-          </div>
-          <div class="wish-body">
-            <div class="wish-title">${w[lang].title}</div>
-            <div class="wish-meta">
-              <span class="status-dot ${st.cls}">${st[lang]}</span>
-              <span>·</span>
-              <span>${w.grade}</span>
-              <span>·</span>
-              <span>${w.time[lang]}</span>
+    container.innerHTML = `
+      <div class="catalog-head">
+        <span>${t("票数", "Votes")}</span>
+        <span>${t("痛点", "Wish")}</span>
+        <span>${t("状态", "Status")}</span>
+        <span>${t("年级", "Grade")}</span>
+        <span>${t("提出", "Posted")}</span>
+      </div>
+      ${wishes.map((w) => {
+        const counts = window.OpenPH.getWishCounts(w);
+        const st = statusLabel[w.status] || statusLabel.open;
+        const btnCls = counts.userVote === "verified" ? "voted-verified" : (counts.userVote === "anon" ? "voted-anon" : "");
+        return `
+          <div class="catalog-row">
+            <div class="col-vote vote-col">
+              <button type="button" class="vote-btn ${btnCls}" data-vote="${w.id}" aria-pressed="${Boolean(counts.userVote)}">
+                <span style="font-size:9px;line-height:1">▲</span>
+                <span class="vote-num">${counts.verified}</span>
+              </button>
+              ${counts.anon > 0 ? `<span class="vote-split">+${counts.anon}</span>` : ""}
             </div>
-            ${counts.userVote === "anon" ? `
-              <div class="upgrade-nudge">
-                <span>${t("已支持 ·", "Supported ·")}</span>
-                <button type="button" data-upgrade-auth>${t("登录升级为认证票", "Verify vote")}</button>
-              </div>
-            ` : ""}
+            <div class="col-title">
+              <div class="catalog-title">${w[lang].title}</div>
+              ${counts.userVote === "anon" ? `
+                <div class="upgrade-nudge">
+                  <span>${t("已支持 ·", "Supported ·")}</span>
+                  <button type="button" data-upgrade-auth>${t("登录升级为认证票", "Verify vote")}</button>
+                </div>
+              ` : ""}
+            </div>
+            <div class="col-meta-wrap">
+              <span class="catalog-cell status-dot ${st.cls}">${st[lang]}</span>
+              <span class="catalog-cell muted">${w.grade}</span>
+              <span class="catalog-cell muted">${w.time[lang]}</span>
+            </div>
           </div>
-        </article>
-      `;
-    }).join("");
+        `;
+      }).join("")}
+    `;
 
     container.querySelectorAll("[data-vote]").forEach((btn) => {
       btn.addEventListener("click", () => window.OpenPH.toggleVote(btn.dataset.vote));
@@ -529,6 +581,7 @@
     if (!document.getElementById("tool-dock-grid")) return;
     initSearch();
     initFilterChips();
+    initShelfArrows();
     initAP();
 
     document.querySelectorAll("[data-wb-tab]").forEach((btn) => {
