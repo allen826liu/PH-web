@@ -1,125 +1,211 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Impact report | OpenPH</title>
-<meta name="description" content="How PH students turned everyday campus problems into tools they built themselves.">
-<link rel="stylesheet" href="assets/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Impact — OpenPH</title>
+  <script>
+    (function(){
+      var t = localStorage.getItem("openph_v2_theme");
+      if (!t) t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/library.css">
 </head>
-<body>
-<div class="preview">Preview: every number on this page is sample data until the first real report is published.</div>
+<body data-page="impact" data-default-lang="en">
 
-<header class="top">
-<div class="top-in">
-<a class="logo" href="index.html"><span class="logo-mark">PH</span><span class="logo-word">OpenPH</span></a>
-<nav class="navs" aria-label="Main">
-<a class="navlink" href="tools.html">Tools</a>
-<a class="navlink" href="index.html#study">Study hub</a>
-<a class="navlink" href="board.html">Pain points</a>
-<a class="navlink" href="impact.html" aria-current="page">Impact</a>
-</nav>
-<a class="btn ghost sm" href="index.html" lang="zh-CN">中文</a>
-</div>
-</header>
+  <header class="site-header">
+    <div class="wrap header-in">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">PH</span>
+        <span>OpenPH</span>
+      </a>
 
-<section class="hero mint">
-<div class="wrap hero-in">
-<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px;">
-<span class="pill"><span class="dot"></span>Impact report　2026–27 school year　updated monthly</span>
-<h1 style="font-size: 42px; line-height: 1.18;">PH students listed 46 everyday campus problems in public, and solved 9 of them with tools they built themselves.</h1>
-<p class="lead" style="max-width: 620px;">OpenPH is a student-run lab supported by the PH AI Club and endorsed by [faculty advisor]. Every number on this page is counted from signed-in school accounts.</p>
-<div style="display: flex; gap: 10px; flex-wrap: wrap;"><a class="btn" href="#pdf">Download PDF</a><a class="btn o" href="#method">How we measure</a></div>
-</div>
-<div class="card drop photo" style="flex: 1 1 320px; max-width: 440px; aspect-ratio: 4 / 3;">Photo: students at the first Vibe Coding workshop, building their first tools</div>
-</div>
-</section>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" data-zh="工具" data-en="Tools">Tools</a>
+        <a href="study.html" data-zh="资料" data-en="Study">Study</a>
+        <a href="board.html" data-zh="许愿池" data-en="Wishes">Wishes</a>
+        <a href="impact.html" class="active" aria-current="page">Impact</a>
+      </nav>
 
-<main class="wrap">
-<section class="sec" aria-labelledby="num-h">
-<div class="sec-h"><h2 id="num-h">The numbers</h2><a href="#method">How we count</a></div>
-<div class="grid g-240" style="gap: 16px;">
-<div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 6px;"><span class="big" style="font-size: 48px;">612</span><b>verified students used a tool</b><span class="small muted">That is [X]% of the school.</span></div>
-<div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 6px;"><span class="big" style="font-size: 48px;">9 <span style="font-size: 24px; color: #6B736F;">/ 46</span></span><b>pain points solved</b><span class="small muted">5 more adopted or in progress.</span></div>
-<div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 6px;"><span class="big" style="font-size: 48px;">31</span><b>student creators</b><span class="small muted">[N] of them had never written code before.</span></div>
-<div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 6px;"><span class="big" style="font-size: 48px;">24</span><b>tools live</b><span class="small muted">Each one reviewed by two club moderators.</span></div>
-</div>
-</section>
+      <div class="header-actions">
+        <button class="icon-btn kbd-trigger" type="button" data-open-cmd aria-label="Search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+          <span class="kbd">⌘K</span>
+        </button>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"></button>
+        <button class="icon-btn" type="button" data-lang-toggle>中文</button>
+        <button class="auth-btn" type="button" data-auth-btn data-zh="登录" data-en="Sign in">Sign in</button>
+      </div>
+    </div>
+  </header>
 
-<section class="sec" aria-labelledby="growth-h">
-<div class="sec-h"><h2 id="growth-h">Growth</h2><span class="aside">Cumulative verified users by month</span></div>
-<div class="card" style="padding: 24px;">
-<div class="bars" style="height: 260px; gap: 14px;" role="img" aria-label="Cumulative verified users: September 40, October 118 after Hackathon 1, November 286 after course selection week, December 352, January 401, February 497 after Hackathon 2, March 612">
-<div><span class="v">40</span><div class="b" style="height:11px"></div></div>
-<div><span class="ev">Hackathon #1</span><span class="v">118</span><div class="b hi" style="height:33px"></div></div>
-<div><span class="ev">Course selection</span><span class="v">286</span><div class="b hi" style="height:79px"></div></div>
-<div><span class="v">352</span><div class="b" style="height:98px"></div></div>
-<div><span class="v">401</span><div class="b" style="height:111px"></div></div>
-<div><span class="ev">Hackathon #2</span><span class="v">497</span><div class="b hi" style="height:138px"></div></div>
-<div><span class="v">612</span><div class="b" style="height:170px"></div></div>
-</div>
-<div class="axis" style="gap: 14px; margin-top: 8px;" aria-hidden="true"><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span></div>
-</div>
-</section>
+  <main>
+    <div class="wrap">
+      <section class="impact-hero">
+        <div class="impact-kicker">
+          <span>OPENPH · AY 2025–2026</span>
+          <span class="tag tag-neutral" style="text-transform:none;letter-spacing:0" data-en="Pre-Launch Preview" data-zh="上线前预览">Pre-Launch Preview</span>
+        </div>
+        <h1 data-en="Student-built campus infrastructure, measured honestly." data-zh="由学生共建的校园基础设施，以认证数据衡量成效。">Student-built campus infrastructure, measured honestly.</h1>
+        <p class="impact-lead" data-en="Students vote on real campus bottlenecks; club workshops ship lightweight, peer-reviewed tools to solve them." data-zh="同学投票提出校园真实痛点，社团工作坊将其落地为长期运转的轻量化工具。">Students vote on real campus bottlenecks; club workshops ship lightweight, peer-reviewed tools to solve them.</p>
+      </section>
 
-<section class="sec" aria-labelledby="case-h">
-<div class="sec-h"><h2 id="case-h">Problems students solved</h2><a href="board.html">All solved pain points</a></div>
-<div class="grid g-300">
-<article class="card" style="padding: 22px; display: flex; flex-direction: column; gap: 12px;">
-<span class="badge-solved" style="font-size: 12px;">Pain point #012</span>
-<b class="dsp" style="font-size: 20px;">Course Clash Checker</b>
-<div style="font-size: 14px; line-height: 1.6;"><b>The problem</b><br><span class="muted">“Every course selection I copy five timetables onto paper and compare them cell by cell.”</span></div>
-<div style="font-size: 14px; line-height: 1.6;"><b>The result</b><br><span class="muted">318 students used it during course-selection week.</span></div>
-<span class="small muted" style="margin-top: auto;">Built by 3 students in 14 days</span>
-</article>
-<article class="card" style="padding: 22px; display: flex; flex-direction: column; gap: 12px;">
-<span class="badge-solved" style="font-size: 12px;">Pain point #009</span>
-<b class="dsp" style="font-size: 20px;">IB Score Estimator</b>
-<div style="font-size: 14px; line-height: 1.6;"><b>The problem</b><br><span class="muted">Students kept asking how predicted grades and TOK/EE points add up to a total.</span></div>
-<div style="font-size: 14px; line-height: 1.6;"><b>The result</b><br><span class="muted">142 students used it before university applications.</span></div>
-<span class="small muted" style="margin-top: auto;">Built by 1 student</span>
-</article>
-<article class="card" style="padding: 22px; display: flex; flex-direction: column; gap: 12px;">
-<span class="badge-solved" style="font-size: 12px;">Pain point #005</span>
-<b class="dsp" style="font-size: 20px;">Club Fair Map</b>
-<div style="font-size: 14px; line-height: 1.6;"><b>The problem</b><br><span class="muted">New students could not find the club booths they wanted on fair day.</span></div>
-<div style="font-size: 14px; line-height: 1.6;"><b>The result</b><br><span class="muted">204 students used it on a single day.</span></div>
-<span class="small muted" style="margin-top: auto;">Built by 1 student at Hackathon #1</span>
-</article>
-</div>
-</section>
+      <section>
+        <div class="metric-grid">
+          <div class="metric-card">
+            <div class="metric-val">—</div>
+            <div class="metric-label" data-en="Verified Student Users" data-zh="校内认证使用人数">Verified Student Users</div>
+            <p class="metric-foot" data-en="Starts counting once school-email login launches" data-zh="接入学校邮箱认证后开始真实统计">Starts counting once school-email login launches</p>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">2</div>
+            <div class="metric-label" data-en="Tools Ready in Preview" data-zh="当前可用工具">Tools Ready in Preview</div>
+            <p class="metric-foot" data-en="Score Planner & Schedule Checker, zero ads" data-zh="算分器与选课冲突检查器 · 零广告">Score Planner & Schedule Checker, zero ads</p>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">0</div>
+            <div class="metric-label" data-en="Semester Wishes Resolved" data-zh="本学期已解痛点">Semester Wishes Resolved</div>
+            <p class="metric-foot" data-en="First campus wish cycle opening soon" data-zh="首批校园痛点征集即将开启">First campus wish cycle opening soon</p>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">—</div>
+            <div class="metric-label" data-en="First-Time Builders" data-zh="零基础首创者">First-Time Builders</div>
+            <p class="metric-foot" data-en="Club workshops launching this semester" data-zh="社团工作坊本学期启动后统计">Club workshops launching this semester</p>
+          </div>
+        </div>
 
-<section style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch;">
-<div class="card peach" style="flex: 1 1 380px; padding: 28px; display: flex; flex-direction: column; gap: 12px;">
-<b class="dsp" style="font-size: 22px;">First-time builders</b>
-<p style="margin: 0; font-size: 15px; line-height: 1.7; color: #3D4642;">At each 45-minute workshop, students with no coding background build a working single-page tool with AI, then ship it to OpenPH after review.</p>
-<p class="dsp" style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.5;">“[Short quote from a student who built their first tool.]”</p>
-<span class="small muted">[Name, grade], with permission</span>
-</div>
-<div class="card" style="flex: 1 1 380px; padding: 28px; display: flex; flex-direction: column; gap: 10px;">
-<b class="dsp" style="font-size: 22px;">How it keeps running</b>
-<p style="margin: 0; font-size: 15px; line-height: 1.7; color: #3D4642;">Every tool and update is reviewed against a written checklist by at least two moderators from different grades. [N] submissions reviewed so far. Accounts, domain and code belong to the club, with a written handover plan for each school year.</p>
-<a href="#sop" class="small" style="font-weight: 600;">Read the review process</a>
-</div>
-</section>
+        <div class="audit-note">
+          <span data-en="Headline counts include identity-verified PH school accounts only." data-zh="所有主指标仅统计经 PH 学校邮箱认证的真实学生账号。">Headline counts include identity-verified PH school accounts only.</span>
+          <span data-en="Anonymous sessions & unverified votes are logged separately and excluded." data-zh="匿名访问与未认证支持票单独记录，不计入主指标。">Anonymous sessions & unverified votes are logged separately and excluded.</span>
+        </div>
+      </section>
 
-<section id="method" class="soft mint" aria-labelledby="method-h" style="padding: 28px; border-color: #C9DDD1; display: flex; flex-direction: column; gap: 10px;">
-<h2 id="method-h" class="dsp" style="font-size: 22px; font-weight: 800;">How we measure</h2>
-<p style="margin: 0; font-size: 15px; line-height: 1.7; max-width: 860px;">A verified user is a student who opened a tool while signed in with a school account, counted once per tool. Anonymous visits and anonymous votes are recorded separately and never added to these numbers. We save a snapshot every month so past figures can be checked. Numbers marked [X] or [N] are still being collected.</p>
-</section>
-</main>
+      <section class="section">
+        <div class="sec-head">
+          <h2 class="sec-title" data-en="Operating Loop" data-zh="闭环机制">Operating Loop</h2>
+        </div>
+        <div class="pipeline-grid">
+          <div class="pipe-step">
+            <div class="pipe-num">01</div>
+            <h3 data-en="Wish Board" data-zh="痛点征集">Wish Board</h3>
+            <p data-en="Verified student votes rank each semester's top bottlenecks." data-zh="校内认证投票选出本学期最高频痛点。">Verified student votes rank each semester's top bottlenecks.</p>
+          </div>
+          <div class="pipe-step">
+            <div class="pipe-num">02</div>
+            <h3 data-en="Club Sprints" data-zh="社团冲刺">Club Sprints</h3>
+            <p data-en="Cross-grade teams prototype solutions in 48-hour workshops." data-zh="跨年级小组在 48 小时工作坊内完成原型。">Cross-grade teams prototype solutions in 48-hour workshops.</p>
+          </div>
+          <div class="pipe-step">
+            <div class="pipe-num">03</div>
+            <h3 data-en="Peer Review" data-zh="审核隔离">Peer Review</h3>
+            <p data-en="Checked for privacy, copyright, and mobile speed before launch." data-zh="逐一核查隐私、版权与移动端体验后上架。">Checked for privacy, copyright, and mobile speed before launch.</p>
+          </div>
+          <div class="pipe-step">
+            <div class="pipe-num">04</div>
+            <h3 data-en="Adoption" data-zh="真实追踪">Adoption</h3>
+            <p data-en="Tools link back to their wish ticket with verified usage counts." data-zh="工具反向关联原痛点，持续追踪认证使用量。">Tools link back to their wish ticket with verified usage counts.</p>
+          </div>
+        </div>
+      </section>
 
-<footer class="foot">
-<div class="foot-in">
-<div style="flex: 2 1 320px; display: flex; flex-direction: column; gap: 12px;">
-<span class="logo"><span class="logo-mark">PH</span><span class="logo-word">OpenPH</span></span>
-<p class="muted" style="margin: 0; font-size: 14px; line-height: 1.65; max-width: 420px;">Built and maintained by student volunteers in the PH AI Club.</p>
-<span class="ok">All tools operational</span>
-</div>
-<div class="col" style="flex: 1 1 140px;"><h4>Explore</h4><a href="tools.html">Tools</a><a href="board.html">Pain points</a><a href="index.html" lang="zh-CN">中文版</a></div>
-<div class="col" style="flex: 1 1 140px;"><h4>About</h4><a href="#rules">Community rules</a><a href="#privacy">Privacy</a><a href="#contact">Contact</a></div>
-</div>
-</footer>
-<script src="assets/app.js" defer></script>
+      <section class="section">
+        <div class="sec-head">
+          <h2 class="sec-title" data-en="Case Studies" data-zh="落地案例">Case Studies</h2>
+          <a class="more-link" href="index.html#workbench" data-en="Try live tools →" data-zh="试用工具 →">Try live tools →</a>
+        </div>
+        <div class="case-grid">
+          <article class="case-card">
+            <h3>IB / AP / GPA Planner</h3>
+            <blockquote class="case-quote" data-en="“Checks my target score gap in ten seconds on campus Wi-Fi, with zero pop-ups.”" data-zh="“在学校网里 10 秒就能看出离目标还差哪一门，零广告。”">“Checks my target score gap in ten seconds on campus Wi-Fi, with zero pop-ups.”</blockquote>
+            <div class="case-kv">
+              <div>Status<b>Live in preview</b></div>
+              <div>Adoption<b>—</b></div>
+              <div>Scope<b>IB · AP · GPA</b></div>
+              <div>Network<b>CN-direct</b></div>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <h3>Schedule Conflict Checker</h3>
+            <blockquote class="case-quote" data-en="“Caught a hidden Friday overlap in one click instead of copying grids onto paper.”" data-zh="“不用再把课表抄到纸上一格格对，点一下直接标出周五撞课。”">“Caught a hidden Friday overlap in one click instead of copying grids onto paper.”</blockquote>
+            <div class="case-kv">
+              <div>Status<b>Interactive demo</b></div>
+              <div>Adoption<b>—</b></div>
+              <div>Feature<b>Auto-resolve</b></div>
+              <div>Network<b>CN-direct</b></div>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <h3>CN-Direct Study Hub</h3>
+            <blockquote class="case-quote" data-en="“Every vetted chemistry and math brief in one clean list instead of buried group chats.”" data-zh="“考前不用翻几百条群消息，精选讲义和直连外链全在一张表里。”">“Every vetted chemistry and math brief in one clean list instead of buried group chats.”</blockquote>
+            <div class="case-kv">
+              <div>Guides<b>8 indexed</b></div>
+              <div>Adoption<b>—</b></div>
+              <div>Access<b>100% CN-direct</b></div>
+              <div>Copyright<b>0 violations</b></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sec-head">
+          <h2 class="sec-title" data-en="Governance" data-zh="治理与延续">Governance</h2>
+        </div>
+        <div class="gov-grid">
+          <div class="gov-card">
+            <h3 data-en="Moderation SOP" data-zh="审核规范">Moderation SOP</h3>
+            <p data-en="Written review checklist; copyrighted exam papers prohibited; 24h takedown SLA." data-zh="先审后发，严禁版权真题，举报 24 小时内下架。">Written review checklist; copyrighted exam papers prohibited; 24h takedown SLA.</p>
+          </div>
+          <div class="gov-card">
+            <h3 data-en="Minor Privacy" data-zh="最小化隐私">Minor Privacy</h3>
+            <p data-en="Stores only hashed email, handle, and grade. Public pages never expose real names." data-zh="仅存验证邮箱、昵称与年级，公开页绝不暴露实名。">Stores only hashed email, handle, and grade. Public pages never expose real names.</p>
+          </div>
+          <div class="gov-card">
+            <h3 data-en="Handover" data-zh="跨年级交接">Handover</h3>
+            <p data-en="Club-owned repos and credentials across G10–G12 maintainers with semester drills." data-zh="仓库与权限归属社团共有，G10–G12 跨年级维护交接。">Club-owned repos and credentials across G10–G12 maintainers with semester drills.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-in">
+      <span>OpenPH · Pre-Launch Preview</span>
+      <div class="footer-links">
+        <a href="index.html">Tools</a>
+        <a href="study.html">Study</a>
+        <a href="board.html">Wishes</a>
+        <a href="impact.html">Impact</a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+      <span data-zh="工具" data-en="Tools">Tools</span>
+    </a>
+    <a href="study.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span data-zh="资料" data-en="Study">资料</span>
+    </a>
+    <a href="board.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+      <span data-zh="许愿池" data-en="Wishes">Wishes</span>
+    </a>
+    <a href="impact.html" class="active" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+      <span>Impact</span>
+    </a>
+  </nav>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
 </body>
 </html>

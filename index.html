@@ -1,163 +1,514 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenPH：PH 同学自己做的校园工具和复习资料</title>
-<meta name="description" content="PH 学生自己做的校园工具、学习资料和校园痛点许愿池。">
-<link rel="stylesheet" href="assets/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OpenPH</title>
+  <meta name="description" content="PH 学生自制校园工具、学习资料库与校园痛点许愿池。">
+  <script>
+    (function(){
+      var t = localStorage.getItem("openph_v2_theme");
+      if (!t) t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/library.css">
 </head>
-<body>
-<div class="preview">预览版：页面上的数字、工具和痛点都是示例数据，正式版上线后替换为真实内容。</div>
+<body data-page="home" data-default-lang="zh">
 
-<header class="top">
-<div class="top-in">
-<a class="logo" href="index.html"><span class="logo-mark">PH</span><span class="logo-word">OpenPH</span></a>
-<nav class="navs" aria-label="主导航">
-<a class="navlink" href="tools.html">工具</a>
-<a class="navlink" href="#study">学习资源</a>
-<a class="navlink" href="board.html">许愿池</a>
-<a class="navlink" href="impact.html">影响力</a>
-</nav>
-<a class="search" href="tools.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>搜索工具或资料</a>
-<a class="btn ghost sm" href="#login">登录</a>
-</div>
-</header>
+  <header class="site-header">
+    <div class="wrap header-in">
+      <a class="brand" href="index.html" aria-label="OpenPH">
+        <span class="brand-mark" aria-hidden="true">PH</span>
+        <span>OpenPH</span>
+      </a>
 
-<section class="hero mint">
-<div class="wrap hero-in">
-<div style="flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px;">
-<a class="pill" href="board.html"><span class="dot"></span><b>12/1</b>许愿池现在不用登录也能投票</a>
-<h1>PH 同学自己做的<br>校园工具和复习资料</h1>
-<p class="lead">选课、算分、找自习室……都是同学们遇到过的麻烦，也都是同学们自己做出来的解决办法。打开就能用，不用登录。</p>
-<div style="display: flex; flex-wrap: wrap; gap: 24px; margin-top: 4px;">
-<div style="display: flex; flex-direction: column; gap: 8px;"><span class="small muted" style="font-weight: 600;">我想找个工具</span><a class="btn" href="tools.html">探索工具</a></div>
-<div style="display: flex; flex-direction: column; gap: 8px;"><span class="small muted" style="font-weight: 600;">我遇到了麻烦</span><a class="btn o" href="board.html">提一个痛点</a></div>
-</div>
-<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-<div class="avatars" aria-hidden="true"><span style="background:#C9DBD1"></span><span style="background:#F3D3B9"></span><span style="background:#BFCBE3"></span><span style="background:#D9D1E8"></span></div>
-<span style="font-size: 14px; color: #3D4642;"><b style="color: #111A15;">612</b> 位认证同学用过　<b style="color: #111A15;">31</b> 位同学参与制作</span>
-</div>
-</div>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="active" aria-current="page" data-zh="工具" data-en="Tools">工具</a>
+        <a href="study.html" data-zh="资料" data-en="Study">资料</a>
+        <a href="board.html" data-zh="许愿池" data-en="Wishes">许愿池</a>
+        <a href="impact.html">Impact</a>
+      </nav>
 
-<div class="collage" aria-hidden="true">
-<div class="card drop" style="left: 0; top: 20px; width: 240px; transform: rotate(-3deg);">
-<div class="lbl">选课冲突检查器</div>
-<div class="mini-grid">
-<span style="background:#D6E9DE"></span><span></span><span style="background:#D6E9DE"></span><span></span><span style="background:#FBDADA;border:1.5px solid #D2393F"></span>
-<span></span><span style="background:#E5E1F2"></span><span></span><span style="background:#E5E1F2"></span><span></span>
-<span style="background:#FDE8D6"></span><span></span><span style="background:#FDE8D6"></span><span></span><span></span>
-</div>
-<div style="font-size: 11px; color: #B2262C; margin-top: 8px;">周五第 2 节冲突：Calc + Chin</div>
-</div>
-<div class="card drop" style="right: 0; top: 0; width: 180px; transform: rotate(4deg);">
-<div class="lbl">IB 预估分</div>
-<div style="font-size: 11px; line-height: 1.8; color: #3D4642;">Math AA HL　6<br>Physics HL　6<br>Chinese A SL　7<br>TOK / EE　+2</div>
-<div class="dsp" style="font-size: 26px; font-weight: 800; border-top: 1px solid #DDE0DC; margin-top: 4px; padding-top: 4px;">39<span style="font-size: 12px; font-weight: 500; color: #6B736F;"> / 45</span></div>
-</div>
-<div class="card drop" style="left: 34px; bottom: 0; width: 200px; transform: rotate(2deg);">
-<div class="lbl" style="margin-bottom: 4px;">AP Calc 可视化</div>
-<svg width="176" height="78" viewBox="0 0 176 78"><line x1="4" y1="70" x2="172" y2="70" stroke="#BFC5C1"/><line x1="10" y1="4" x2="10" y2="74" stroke="#BFC5C1"/><path d="M10 64 C 55 62, 78 10, 112 15 S 156 44, 172 33" fill="none" stroke="#0F5A42" stroke-width="2.5"/><line x1="66" y1="58" x2="134" y2="4" stroke="#F07B22" stroke-width="1.5"/><circle cx="98" cy="22" r="4" fill="#F07B22"/></svg>
-</div>
-<div class="card drop" style="right: 8px; bottom: 30px; width: 160px; transform: rotate(-4deg);">
-<div class="lbl">社团招新地图</div>
-<div style="position: relative; height: 70px; background: #EEF3EF; border-radius: 6px;"><span style="position:absolute;left:18px;top:14px;width:10px;height:10px;border-radius:999px;background:#0F5A42"></span><span style="position:absolute;left:64px;top:36px;width:10px;height:10px;border-radius:999px;background:#F07B22"></span><span style="position:absolute;left:104px;top:12px;width:10px;height:10px;border-radius:999px;background:#0F5A42"></span><span style="position:absolute;left:40px;top:50px;width:10px;height:10px;border-radius:999px;background:#0F5A42"></span></div>
-</div>
-</div>
-</div>
-</section>
+      <div class="header-actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"></button>
+        <button class="icon-btn" type="button" data-lang-toggle>EN</button>
+        <button class="auth-btn" type="button" data-auth-btn data-zh="登录" data-en="Sign in">登录</button>
+      </div>
+    </div>
+  </header>
 
-<main class="wrap">
-<section class="sec" aria-labelledby="recent-h">
-<div class="sec-h"><h2 id="recent-h">大家最近在用</h2><a href="tools.html">全部 24 个工具</a></div>
-<div class="grid g-170">
-<a class="soft tile" href="tool.html"><span class="icon i-green">选</span><b style="font-size: 15px;">选课冲突检查器</b><span class="small muted"><b style="color:#111A15">318</b> 人用过</span></a>
-<a class="soft tile" href="tool.html"><span class="icon i-peach">IB</span><b style="font-size: 15px;">IB 预估分计算器</b><span class="small muted"><b style="color:#111A15">142</b> 人用过</span></a>
-<a class="soft tile" href="tool.html"><span class="icon i-green">社</span><b style="font-size: 15px;">社团招新地图</b><span class="small muted"><b style="color:#111A15">204</b> 人用过</span></a>
-<a class="soft tile" href="tool.html"><span class="icon i-lav">∫</span><b style="font-size: 15px;">AP Calc 可视化</b><span class="small muted"><b style="color:#111A15">96</b> 人用过</span></a>
-<a class="soft tile" href="tool.html"><span class="icon i-peach">EE</span><b style="font-size: 15px;">EE 进度追踪</b><span class="small muted"><b style="color:#111A15">58</b> 人用过</span></a>
-<a class="soft tile" href="tool.html"><span class="icon i-lav">式</span><b style="font-size: 15px;">A-Level 公式速查</b><span class="small muted"><b style="color:#111A15">77</b> 人用过</span></a>
-</div>
-</section>
+  <main>
+    <!-- First Viewport: Spotlight Search + Frequent Tools (Zero Fluff) -->
+    <section class="launcher" id="tools">
+      <div class="wrap">
+        <div class="lib-hero">
+          <h1 class="lib-title">
+            <span class="lib-title-1">OpenPH</span>
+            <span class="lib-title-2" data-zh="校园工具图书馆" data-en="Library">校园工具图书馆</span>
+          </h1>
+          <svg class="lib-shelf-art" viewBox="20 40 600 128" aria-hidden="true" focusable="false">
+          <line class="ink ground" x1="36" y1="160" x2="604" y2="160" stroke-width="1.6"/>
+          <polygon class="ink f-gray" points="78,160 85.7,163.8 136.9,136.6 129.2,132.8"/>
+          <polygon fill="#000" fill-opacity="0.16" points="78,160 85.7,163.8 136.9,136.6 129.2,132.8"/>
+          <polygon class="ink f-gray" points="117,109.8 129.2,132.8 136.9,136.6 124.7,113.6"/>
+          <polygon fill="#fff" fill-opacity="0.28" points="117,109.8 129.2,132.8 136.9,136.6 124.7,113.6"/>
+          <polygon class="ink f-gray" points="65.8,137 78,160 129.2,132.8 117,109.8"/>
+          <line class="ink" stroke-width="0.8" x1="111.8" y1="114.9" x2="122.1" y2="134.3"/>
+          <line class="ink" stroke-width="0.8" x1="72.9" y1="135.5" x2="83.2" y2="154.9"/>
+          <polygon class="ink f-teal" points="100,160 108.6,159.2 143.6,98.5 135,99.4"/>
+          <polygon fill="#000" fill-opacity="0.16" points="100,160 108.6,159.2 143.6,98.5 135,99.4"/>
+          <polygon class="ink f-teal" points="117.7,89.4 135,99.4 143.6,98.5 126.2,88.5"/>
+          <polygon fill="#fff" fill-opacity="0.28" points="117.7,89.4 135,99.4 143.6,98.5 126.2,88.5"/>
+          <polygon class="ink f-teal" points="82.7,150 100,160 135,99.4 117.7,89.4"/>
+          <line class="ink" stroke-width="0.8" x1="115.9" y1="96.4" x2="129.8" y2="104.4"/>
+          <line class="ink" stroke-width="0.8" x1="87.9" y1="144.9" x2="101.8" y2="152.9"/>
+          <polygon class="ink f-blue" points="118,160 126.2,157.6 151,85.7 142.7,88.1"/>
+          <polygon fill="#000" fill-opacity="0.16" points="118,160 126.2,157.6 151,85.7 142.7,88.1"/>
+          <polygon class="ink f-blue" points="127.6,82.9 142.7,88.1 151,85.7 135.9,80.5"/>
+          <polygon fill="#fff" fill-opacity="0.28" points="127.6,82.9 142.7,88.1 151,85.7 135.9,80.5"/>
+          <polygon class="ink f-blue" points="102.9,154.8 118,160 142.7,88.1 127.6,82.9"/>
+          <line class="ink" stroke-width="0.8" x1="127.2" y1="90.2" x2="138.6" y2="94.1"/>
+          <line class="ink" stroke-width="0.8" x1="107" y1="148.8" x2="118.4" y2="152.7"/>
+          <polygon class="ink f-coral" points="142,160 149.8,156.3 163.3,79.5 155.5,83.2"/>
+          <polygon fill="#000" fill-opacity="0.16" points="142,160 149.8,156.3 163.3,79.5 155.5,83.2"/>
+          <polygon class="ink f-coral" points="133.9,79.4 155.5,83.2 163.3,79.5 141.6,75.7"/>
+          <polygon fill="#fff" fill-opacity="0.28" points="133.9,79.4 155.5,83.2 163.3,79.5 141.6,75.7"/>
+          <polygon class="ink f-coral" points="120.3,156.2 142,160 155.5,83.2 133.9,79.4"/>
+          <line class="ink" stroke-width="0.8" x1="134.6" y1="86.6" x2="152.4" y2="89.7"/>
+          <line class="ink" stroke-width="0.8" x1="123.5" y1="149.6" x2="141.2" y2="152.8"/>
+          <polygon class="ink f-yellow" points="162,160 169.3,155.4 173.5,73.5 166.3,78.1"/>
+          <polygon fill="#000" fill-opacity="0.16" points="162,160 169.3,155.4 173.5,73.5 166.3,78.1"/>
+          <polygon class="ink f-yellow" points="148.3,77.2 166.3,78.1 173.5,73.5 155.6,72.5"/>
+          <polygon fill="#fff" fill-opacity="0.28" points="148.3,77.2 166.3,78.1 173.5,73.5 155.6,72.5"/>
+          <polygon class="ink f-yellow" points="144,159.1 162,160 166.3,78.1 148.3,77.2"/>
+          <line class="ink" stroke-width="0.8" x1="149.9" y1="84.3" x2="163.9" y2="85"/>
+          <line class="ink" stroke-width="0.8" x1="146.4" y1="152.2" x2="160.4" y2="152.9"/>
+          <polygon class="ink f-page" points="247,160 254,155 254,140 247,145"/>
+          <line class="ink" stroke-width="0.6" x1="247" y1="156.2" x2="254" y2="151.2"/>
+          <line class="ink" stroke-width="0.6" x1="247" y1="152.5" x2="254" y2="147.5"/>
+          <line class="ink" stroke-width="0.6" x1="247" y1="148.8" x2="254" y2="143.8"/>
+          <polygon class="ink f-pink" points="169,145 247,145 254,140 176,140"/>
+          <polygon fill="#fff" fill-opacity="0.28" points="169,145 247,145 254,140 176,140"/>
+          <polygon class="ink f-pink" points="169,160 247,160 247,145 169,145"/>
+          <polygon class="ink f-page" points="245,145 252,140 252,126 245,131"/>
+          <line class="ink" stroke-width="0.6" x1="245" y1="141.5" x2="252" y2="136.5"/>
+          <line class="ink" stroke-width="0.6" x1="245" y1="138" x2="252" y2="133"/>
+          <line class="ink" stroke-width="0.6" x1="245" y1="134.5" x2="252" y2="129.5"/>
+          <polygon class="ink f-coral" points="171,131 245,131 252,126 178,126"/>
+          <polygon fill="#fff" fill-opacity="0.28" points="171,131 245,131 252,126 178,126"/>
+          <polygon class="ink f-coral" points="171,145 245,145 245,131 171,131"/>
+          <polygon class="ink f-page" points="246,131 253,126 253,113 246,118"/>
+          <line class="ink" stroke-width="0.6" x1="246" y1="127.8" x2="253" y2="122.8"/>
+          <line class="ink" stroke-width="0.6" x1="246" y1="124.5" x2="253" y2="119.5"/>
+          <line class="ink" stroke-width="0.6" x1="246" y1="121.2" x2="253" y2="116.2"/>
+          <polygon class="ink f-teal" points="170,118 246,118 253,113 177,113"/>
+          <polygon fill="#fff" fill-opacity="0.28" points="170,118 246,118 253,113 177,113"/>
+          <polygon class="ink f-teal" points="170,131 246,131 246,118 170,118"/>
+          <polygon class="ink f-page" points="244,118 251,113 251,99 244,104"/>
+          <line class="ink" stroke-width="0.6" x1="244" y1="114.5" x2="251" y2="109.5"/>
+          <line class="ink" stroke-width="0.6" x1="244" y1="111" x2="251" y2="106"/>
+          <line class="ink" stroke-width="0.6" x1="244" y1="107.5" x2="251" y2="102.5"/>
+          <polygon class="ink f-blue" points="172,104 244,104 251,99 179,99"/>
+          <polygon fill="#fff" fill-opacity="0.28" points="172,104 244,104 251,99 179,99"/>
+          <polygon class="ink f-blue" points="172,118 244,118 244,104 172,104"/>
+          <polygon class="ink f-page" points="245.5,104 252.5,99 252.5,85 245.5,90"/>
+          <line class="ink" stroke-width="0.6" x1="245.5" y1="100.5" x2="252.5" y2="95.5"/>
+          <line class="ink" stroke-width="0.6" x1="245.5" y1="97" x2="252.5" y2="92"/>
+          <line class="ink" stroke-width="0.6" x1="245.5" y1="93.5" x2="252.5" y2="88.5"/>
+          <polygon class="ink f-coral" points="170.5,90 245.5,90 252.5,85 177.5,85"/>
+          <polygon fill="#fff" fill-opacity="0.28" points="170.5,90 245.5,90 252.5,85 177.5,85"/>
+          <polygon class="ink f-coral" points="170.5,104 245.5,104 245.5,90 170.5,90"/>
+          <polygon class="ink f-page" points="262,160 378,160 378,130 262,130"/>
+          <line class="ink" stroke-width="0.6" x1="264" y1="135" x2="376" y2="135"/>
+          <line class="ink" stroke-width="0.6" x1="264" y1="140" x2="376" y2="140"/>
+          <line class="ink" stroke-width="0.6" x1="264" y1="145" x2="376" y2="145"/>
+          <line class="ink" stroke-width="0.6" x1="264" y1="150" x2="376" y2="150"/>
+          <line class="ink" stroke-width="0.6" x1="264" y1="155" x2="376" y2="155"/>
+          <path class="ink f-page" stroke-width="1.1" d="M320,132 Q284.1,115.9 248.2,111.7"/>
+          <path class="ink f-page" stroke-width="1.1" d="M320,132 Q287.3,112.3 254.6,104.5"/>
+          <path class="ink f-page" stroke-width="1.1" d="M320,132 Q287.3,107.4 254.6,94.8"/>
+          <path class="ink f-page" stroke-width="1.1" d="M320,132 Q291.2,104.7 262.5,89.3"/>
+          <path class="ink f-page" stroke-width="1.1" d="M320,132 Q292.3,99.9 264.7,79.9"/>
+          <path class="ink f-page" stroke-width="1.1" d="M320,132 Q296.8,98.2 273.7,76.5"/>
+          <path class="ink f-page" stroke-width="1.1" d="M320,132 Q299,93.9 278,67.8"/>
+          <path class="ink f-page" stroke-width="1.1" d="M320,132 Q303.8,93.4 287.5,66.7"/>
+          <path class="ink f-page" stroke-width="1.1" d="M320,132 Q306.9,89.7 293.8,59.4"/>
+          <path class="ink f-page" stroke-width="1.1" d="M320,132 Q311.6,90.3 303.3,60.7"/>
+          <path class="ink f-page" stroke-width="1.1" d="M320,132 Q315.5,87.5 311.1,55.1"/>
+          <path class="ink f-page" stroke-width="1.1" d="M320,132 Q320,89.3 320,58.6"/>
+          <path class="ink f-page" stroke-width="1.1" d="M320,132 Q324.5,87.5 328.9,55.1"/>
+          <path class="ink f-page" stroke-width="1.1" d="M320,132 Q328.4,90.3 336.7,60.7"/>
+          <path class="ink f-page" stroke-width="1.1" d="M320,132 Q333.1,89.7 346.2,59.4"/>
+          <path class="ink f-page" stroke-width="1.1" d="M320,132 Q336.2,93.4 352.5,66.7"/>
+          <path class="ink f-page" stroke-width="1.1" d="M320,132 Q341,93.9 362,67.8"/>
+          <path class="ink f-page" stroke-width="1.1" d="M320,132 Q343.2,98.2 366.3,76.5"/>
+          <path class="ink f-page" stroke-width="1.1" d="M320,132 Q347.7,99.9 375.3,79.9"/>
+          <path class="ink f-page" stroke-width="1.1" d="M320,132 Q348.8,104.7 377.5,89.3"/>
+          <path class="ink f-page" stroke-width="1.1" d="M320,132 Q352.7,107.4 385.4,94.8"/>
+          <path class="ink f-page" stroke-width="1.1" d="M320,132 Q352.7,112.3 385.4,104.5"/>
+          <path class="ink f-page" stroke-width="1.1" d="M320,132 Q355.9,115.9 391.8,111.7"/>
+          <path class="ink f-coral" d="M308,160 L308,130 A12,12 0 0 1 332,130 L332,160 Z"/>
+          <path class="ink" fill="none" stroke-width="0.8" d="M313,160 L313,131 A7,7 0 0 1 327,131 L327,160"/>
+          <polygon class="ink f-page" points="472,160 479,155 479,141 472,146"/>
+          <line class="ink" stroke-width="0.6" x1="472" y1="156.5" x2="479" y2="151.5"/>
+          <line class="ink" stroke-width="0.6" x1="472" y1="153" x2="479" y2="148"/>
+          <line class="ink" stroke-width="0.6" x1="472" y1="149.5" x2="479" y2="144.5"/>
+          <polygon class="ink f-blue" points="392,146 472,146 479,141 399,141"/>
+          <polygon fill="#fff" fill-opacity="0.28" points="392,146 472,146 479,141 399,141"/>
+          <polygon class="ink f-blue" points="392,160 472,160 472,146 392,146"/>
+          <polygon class="ink f-page" points="470,146 477,141 477,127 470,132"/>
+          <line class="ink" stroke-width="0.6" x1="470" y1="142.5" x2="477" y2="137.5"/>
+          <line class="ink" stroke-width="0.6" x1="470" y1="139" x2="477" y2="134"/>
+          <line class="ink" stroke-width="0.6" x1="470" y1="135.5" x2="477" y2="130.5"/>
+          <polygon class="ink f-coral" points="394,132 470,132 477,127 401,127"/>
+          <polygon fill="#fff" fill-opacity="0.28" points="394,132 470,132 477,127 401,127"/>
+          <polygon class="ink f-coral" points="394,146 470,146 470,132 394,132"/>
+          <polygon class="ink f-page" points="471,132 478,127 478,114 471,119"/>
+          <line class="ink" stroke-width="0.6" x1="471" y1="128.8" x2="478" y2="123.8"/>
+          <line class="ink" stroke-width="0.6" x1="471" y1="125.5" x2="478" y2="120.5"/>
+          <line class="ink" stroke-width="0.6" x1="471" y1="122.2" x2="478" y2="117.2"/>
+          <polygon class="ink f-yellow" points="393,119 471,119 478,114 400,114"/>
+          <polygon fill="#fff" fill-opacity="0.28" points="393,119 471,119 478,114 400,114"/>
+          <polygon class="ink f-yellow" points="393,132 471,132 471,119 393,119"/>
+          <polygon class="ink f-page" points="469,119 476,114 476,102 469,107"/>
+          <line class="ink" stroke-width="0.6" x1="469" y1="116" x2="476" y2="111"/>
+          <line class="ink" stroke-width="0.6" x1="469" y1="113" x2="476" y2="108"/>
+          <line class="ink" stroke-width="0.6" x1="469" y1="110" x2="476" y2="105"/>
+          <polygon class="ink f-blush" points="395,107 469,107 476,102 402,102"/>
+          <polygon fill="#fff" fill-opacity="0.28" points="395,107 469,107 476,102 402,102"/>
+          <polygon class="ink f-blush" points="395,119 469,119 469,107 395,107"/>
+          <polygon class="ink f-page" points="471,107 478,102 478,88 471,93"/>
+          <line class="ink" stroke-width="0.6" x1="471" y1="103.5" x2="478" y2="98.5"/>
+          <line class="ink" stroke-width="0.6" x1="471" y1="100" x2="478" y2="95"/>
+          <line class="ink" stroke-width="0.6" x1="471" y1="96.5" x2="478" y2="91.5"/>
+          <polygon class="ink f-pink" points="393,93 471,93 478,88 400,88"/>
+          <polygon fill="#fff" fill-opacity="0.28" points="393,93 471,93 478,88 400,88"/>
+          <polygon class="ink f-pink" points="393,107 471,107 471,93 393,93"/>
+          <polygon class="ink f-page" points="472,93 479,88 479,72 472,77"/>
+          <line class="ink" stroke-width="0.6" x1="472" y1="89" x2="479" y2="84"/>
+          <line class="ink" stroke-width="0.6" x1="472" y1="85" x2="479" y2="80"/>
+          <line class="ink" stroke-width="0.6" x1="472" y1="81" x2="479" y2="76"/>
+          <polygon class="ink f-teal" points="392,77 472,77 479,72 399,72"/>
+          <polygon fill="#fff" fill-opacity="0.28" points="392,77 472,77 479,72 399,72"/>
+          <polygon class="ink f-teal" points="392,93 472,93 472,77 392,77"/>
+          <polygon class="ink f-coral" points="507.9,158.5 514.6,153 509,73.2 502.4,78.7"/>
+          <polygon fill="#000" fill-opacity="0.16" points="507.9,158.5 514.6,153 509,73.2 502.4,78.7"/>
+          <polygon class="ink f-coral" points="480.4,80.2 502.4,78.7 509,73.2 487.1,74.7"/>
+          <polygon fill="#fff" fill-opacity="0.28" points="480.4,80.2 502.4,78.7 509,73.2 487.1,74.7"/>
+          <polygon class="ink f-coral" points="486,160 507.9,158.5 502.4,78.7 480.4,80.2"/>
+          <line class="ink" stroke-width="0.8" x1="482.9" y1="87" x2="500.9" y2="85.8"/>
+          <line class="ink" stroke-width="0.8" x1="487.5" y1="152.9" x2="505.5" y2="151.6"/>
+          <polygon class="ink f-pink" points="527.6,156.3 533.4,149.9 518,77.5 512.2,83.9"/>
+          <polygon fill="#000" fill-opacity="0.16" points="527.6,156.3 533.4,149.9 518,77.5 512.2,83.9"/>
+          <polygon class="ink f-pink" points="494.6,87.6 512.2,83.9 518,77.5 500.4,81.3"/>
+          <polygon fill="#fff" fill-opacity="0.28" points="494.6,87.6 512.2,83.9 518,77.5 500.4,81.3"/>
+          <polygon class="ink f-pink" points="510,160 527.6,156.3 512.2,83.9 494.6,87.6"/>
+          <line class="ink" stroke-width="0.8" x1="498" y1="94" x2="511.7" y2="91.1"/>
+          <line class="ink" stroke-width="0.8" x1="510.5" y1="152.7" x2="524.2" y2="149.8"/>
+          <polygon class="ink f-blush" points="545,154.8 549.6,147.5 524.1,84.4 519.5,91.7"/>
+          <polygon fill="#000" fill-opacity="0.16" points="545,154.8 549.6,147.5 524.1,84.4 519.5,91.7"/>
+          <polygon class="ink f-blush" points="506.5,97 519.5,91.7 524.1,84.4 511.1,89.7"/>
+          <polygon fill="#fff" fill-opacity="0.28" points="506.5,97 519.5,91.7 524.1,84.4 511.1,89.7"/>
+          <polygon class="ink f-blush" points="532,160 545,154.8 519.5,91.7 506.5,97"/>
+          <line class="ink" stroke-width="0.8" x1="511" y1="102.7" x2="520.3" y2="98.9"/>
+          <line class="ink" stroke-width="0.8" x1="531.2" y1="152.8" x2="540.5" y2="149"/>
+          <polygon class="ink f-blue" points="566.2,148.2 568.9,140.1 533.6,91.5 530.9,99.7"/>
+          <polygon fill="#000" fill-opacity="0.16" points="566.2,148.2 568.9,140.1 533.6,91.5 530.9,99.7"/>
+          <polygon class="ink f-blue" points="514.7,111.5 530.9,99.7 533.6,91.5 517.5,103.3"/>
+          <polygon fill="#fff" fill-opacity="0.28" points="514.7,111.5 530.9,99.7 533.6,91.5 517.5,103.3"/>
+          <polygon class="ink f-blue" points="550,160 566.2,148.2 530.9,99.7 514.7,111.5"/>
+          <line class="ink" stroke-width="0.8" x1="520.5" y1="115.9" x2="533.4" y2="106.5"/>
+          <line class="ink" stroke-width="0.8" x1="547.5" y1="153.2" x2="560.4" y2="143.8"/>
+          </svg>
+          <p class="lib-welcome" data-zh="PH 学生自己做的工具，都放在这座书架上。" data-en="A shelf of tools built by PH students, for PH students.">PH 学生自己做的工具，都放在这座书架上。</p>
+        <div class="search-shell" id="home-search-shell">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <input
+              class="search-input"
+              id="home-search-input"
+              type="search"
+              autocomplete="off"
+              data-ph-zh="搜索工具、资料或痛点"
+              data-ph-en="Search tools, study guides, or wishes"
+              placeholder="搜索工具、资料或痛点"
+              aria-label="Search">
+            <button class="search-clear" id="home-search-clear" type="button" aria-label="Clear">×</button>
+            <span class="kbd" aria-hidden="true">⌘K</span>
+          </div>
+          <div class="search-results" id="home-search-results" role="region" aria-label="Search results"></div>
+        </div>
+        </div>
 
-<section id="study" class="sec" aria-labelledby="idx-h">
-<div class="sec-h"><h2 id="idx-h">按你在学的找</h2><span class="aside">24 个工具，18 份资料</span></div>
-<div class="grid g-200">
-<div class="idx-col"><b class="dsp" style="font-size: 17px;">校园生活</b>
-<a href="tool.html"><span class="kind k-tool">工具</span><span class="name">选课冲突检查器</span></a>
-<a href="tool.html"><span class="kind k-tool">工具</span><span class="name">社团招新地图</span></a>
-<a href="tool.html"><span class="kind k-tool">工具</span><span class="name">空闲自习室</span><span class="new">新</span></a></div>
-<div class="idx-col"><b class="dsp" style="font-size: 17px;">AP</b>
-<a href="tool.html"><span class="kind k-int">交互</span><span class="name">Calc 可视化复习</span></a>
-<a href="#study"><span class="kind k-note">笔记</span><span class="name">Physics C 词卡</span></a>
-<a href="#study"><span class="kind k-int">交互</span><span class="name">Econ 图表练习</span></a></div>
-<div class="idx-col"><b class="dsp" style="font-size: 17px;">IB</b>
-<a href="tool.html"><span class="kind k-tool">工具</span><span class="name">IB 预估分计算器</span></a>
-<a href="tool.html"><span class="kind k-tool">工具</span><span class="name">EE 进度追踪</span></a>
-<a href="#study"><span class="kind k-note">笔记</span><span class="name">TOK 结构笔记</span></a></div>
-<div class="idx-col"><b class="dsp" style="font-size: 17px;">A-Level</b>
-<a href="tool.html"><span class="kind k-tool">工具</span><span class="name">公式速查</span></a>
-<a href="#study"><span class="kind k-note">笔记</span><span class="name">Further Maths 笔记</span></a>
-<a href="#study"><span class="kind k-int">交互</span><span class="name">Bio 细胞交互图</span></a></div>
-</div>
-</section>
+        <div class="shelf-section">
+          <div class="lib-shelf-head">
+            <h2 class="sec-title" data-zh="精选工具" data-en="Featured tools">精选工具</h2>
+            <div class="shelf-arrows">
+              <button class="shelf-arrow" type="button" data-shelf-scroll="-1" aria-label="Previous">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+              </button>
+              <button class="shelf-arrow" type="button" data-shelf-scroll="1" aria-label="Next">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="shelf-filter">
+            <span class="lib-label" data-zh="筛选:" data-en="Filter:">筛选:</span>
+            <div class="chip-row" id="tool-filter-chips" role="tablist" aria-label="Filter">
+              <button class="chip active" type="button" data-filter="all" data-zh="全部" data-en="All">全部</button>
+              <button class="chip" type="button" data-filter="IB">IB</button>
+              <button class="chip" type="button" data-filter="AP">AP</button>
+              <button class="chip" type="button" data-filter="A-Level">A-Level</button>
+              <button class="chip" type="button" data-filter="算分" data-zh="算分" data-en="Grades">算分</button>
+              <button class="chip" type="button" data-filter="选课" data-zh="选课" data-en="Schedule">选课</button>
+              <button class="chip" type="button" data-filter="复习" data-zh="复习" data-en="Revision">复习</button>
+              <button class="chip" type="button" data-filter="校园生活" data-zh="校园" data-en="Campus">校园</button>
+            </div>
+          </div>
+          <div class="tool-grid book-shelf" id="tool-dock-grid"></div>
+        </div>
+      </div>
+    </section>
 
-<section class="sec" aria-labelledby="board-h">
-<div class="sec-h"><h2 id="board-h">本周许愿池</h2><a href="board.html">查看全部 46 个</a></div>
-<div class="grid g-240">
-<div class="soft" style="padding: 16px; display: flex; flex-direction: column; gap: 10px;">
-<div style="display: flex; justify-content: space-between;"><b style="font-size: 14px;">#027</b><span class="st-open small">待认领</span></div>
-<b style="font-size: 16px; line-height: 1.45;">食堂当天的菜单只有到现场才知道</b>
-<span class="small muted">G10 同学　3 天前</span>
-<div style="margin-top: auto;"><button class="vote" type="button" data-vote="p27" data-base="87" data-aria-off="为这个痛点投票" data-aria-on="取消投票">我也是　<b data-count>87</b></button></div>
-</div>
-<div class="soft" style="padding: 16px; display: flex; flex-direction: column; gap: 10px;">
-<div style="display: flex; justify-content: space-between;"><b style="font-size: 14px;">#021</b><span class="st-adopted small">社团已立项</span></div>
-<b style="font-size: 16px; line-height: 1.45;">IA / EE 截止日期散落在不同老师的邮件里</b>
-<span class="small muted">G11 同学　1 周前　第 2 期工作坊认领</span>
-<div style="margin-top: auto;"><button class="vote" type="button" data-vote="p21" data-base="64" data-aria-off="为这个痛点投票" data-aria-on="取消投票">我也是　<b data-count>64</b></button></div>
-</div>
-<div class="soft" style="padding: 16px; display: flex; flex-direction: column; gap: 10px;">
-<div style="display: flex; justify-content: space-between;"><b style="font-size: 14px;">#012</b><span class="st-solved small">已解决</span></div>
-<b style="font-size: 16px; line-height: 1.45;">选课时手动排查上课时间冲突</b>
-<span class="small muted">G9 同学　上学期</span>
-<div style="margin-top: auto; display: flex; gap: 10px; align-items: center; flex-wrap: wrap;"><button class="vote" type="button" data-vote="p12" data-base="87" data-aria-off="为这个痛点投票" data-aria-on="取消投票">我也是　<b data-count>87</b></button><a class="small" style="font-weight: 600;" href="tool.html">选课冲突检查器</a></div>
-</div>
-</div>
-</section>
+    <!-- Live Flagship Workbench -->
+    <section class="section-tight" id="workbench">
+      <div class="wrap">
+        <div class="workbench">
+          <div class="wb-bar">
+            <span class="wb-title" id="wb-active-title" data-zh="IB 预估分" data-en="IB Predicted Score">IB 预估分</span>
+            <div class="segmented" role="tablist" aria-label="Tool mode">
+              <button type="button" class="active" data-wb-tab="ib">IB (45)</button>
+              <button type="button" data-wb-tab="ap">AP</button>
+              <button type="button" data-wb-tab="gpa">GPA</button>
+              <button type="button" data-wb-tab="schedule" data-zh="选课冲突" data-en="Schedule">选课冲突</button>
+            </div>
+          </div>
 
-<section class="card peach" aria-labelledby="story-h" style="display: flex; flex-wrap: wrap; overflow: hidden;">
-<div class="photo" style="flex: 1 1 360px; min-height: 260px;">真实照片：做选课冲突检查器的三位同学在第 1 期工作坊</div>
-<div style="flex: 1 1 420px; padding: 32px; display: flex; flex-direction: column; gap: 14px; border-left: 1.5px solid #111A15;">
-<span class="small st-solved">刚刚解决的问题</span>
-<h2 id="story-h" class="dsp" style="font-size: 24px; font-weight: 800; line-height: 1.35;">“每次选课都要把课表抄到纸上，一格一格对，对完还是会漏。”</h2>
-<p class="muted" style="margin: 0; font-size: 15px; line-height: 1.65;">G9 同学在许愿池写下的痛点 #012，得到 87 票。三位同学用 14 天做出了选课冲突检查器，选课周有 318 位同学用过。</p>
-<a class="btn o sm" href="tool.html" style="align-self: flex-start;">看看它是怎么做出来的</a>
-</div>
-</section>
+          <!-- IB 45 -->
+          <div class="wb-panel active" id="panel-ib">
+            <div class="wb-left">
+              <ul class="calc-list" id="ib-subject-list"></ul>
+            </div>
+            <div class="wb-right">
+              <div>
+                <div class="score-kicker">
+                  <span data-zh="预估总分" data-en="Predicted Total">预估总分</span>
+                  <label class="target-pick">
+                    <span data-zh="目标" data-en="Target">目标</span>
+                    <select id="ib-target-select" aria-label="Target score">
+                      <option value="36">36</option>
+                      <option value="38">38</option>
+                      <option value="40" selected>40</option>
+                      <option value="42">42</option>
+                      <option value="44">44</option>
+                      <option value="45">45</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="score-hero">
+                  <span class="score-num" id="ib-total-num">39</span>
+                  <span class="score-denom">/ 45</span>
+                </div>
+                <div class="meter" aria-hidden="true">
+                  <div class="meter-fill" id="ib-meter-fill" style="width:86.7%"></div>
+                  <div class="meter-target" id="ib-meter-target" style="left:88.9%"></div>
+                </div>
+                <div class="advice-box" id="ib-advice"></div>
+              </div>
+              <div class="wb-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="ib-copy-btn" data-zh="复制摘要" data-en="Copy">复制摘要</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="ib-reset-btn" data-zh="重置" data-en="Reset">重置</button>
+              </div>
+            </div>
+          </div>
 
-<section class="card mint" aria-labelledby="hack-h" style="padding: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px;">
-<div style="flex: 999 1 420px; display: flex; flex-direction: column; gap: 10px;">
-<span class="pill"><span class="dot"></span>报名中</span>
-<h2 id="hack-h" class="dsp" style="font-size: 28px; font-weight: 800;">Vibe Coding Sprint 第 1 期</h2>
-<p style="margin: 0; font-size: 16px; color: #3D4642; line-height: 1.65;">零基础也能参加。先上一节 45 分钟工作坊，学会用 AI 做出第一个网页工具，再围绕票数最高的 5 个痛点分组冲刺。时间和地点：[待定]</p>
-</div>
-<a class="btn" href="#signup">报名参加</a>
-</section>
-</main>
+          <!-- AP Curve -->
+          <div class="wb-panel" id="panel-ap">
+            <div class="ap-controls">
+              <div>
+                <select class="select-clean" id="ap-subject-select" aria-label="AP Subject"></select>
+              </div>
+              <div>
+                <div class="field-label">
+                  <label for="ap-mcq-slider">MCQ</label>
+                  <span id="ap-mcq-readout"></span>
+                </div>
+                <input class="slider" id="ap-mcq-slider" type="range" min="0" max="45" value="31">
+              </div>
+              <div>
+                <div class="field-label">
+                  <label for="ap-frq-slider">FRQ</label>
+                  <span id="ap-frq-readout"></span>
+                </div>
+                <input class="slider" id="ap-frq-slider" type="range" min="0" max="54" value="36">
+              </div>
+              <div class="ap-curve-bars" id="ap-curve-bars"></div>
+            </div>
+            <div class="wb-right">
+              <div>
+                <div class="score-kicker">
+                  <span data-zh="预估分数" data-en="Estimated Score">预估分数</span>
+                  <span id="ap-pct-badge" class="tag tag-brand"></span>
+                </div>
+                <div class="score-hero">
+                  <span class="score-num" id="ap-score-num">5</span>
+                  <span class="score-denom">/ 5</span>
+                </div>
+                <div class="meter" aria-hidden="true">
+                  <div class="meter-fill" id="ap-meter-fill" style="width:70%"></div>
+                  <div class="meter-target" id="ap-meter-target" style="left:62%"></div>
+                </div>
+                <div class="advice-box" id="ap-advice"></div>
+              </div>
+              <div class="wb-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="ap-copy-btn" data-zh="复制结果" data-en="Copy">复制结果</button>
+              </div>
+            </div>
+          </div>
 
-<footer class="foot">
-<div class="foot-in">
-<div style="flex: 2 1 320px; display: flex; flex-direction: column; gap: 12px;">
-<span class="logo"><span class="logo-mark">PH</span><span class="logo-word">OpenPH</span></span>
-<p class="muted" style="margin: 0; font-size: 14px; line-height: 1.65; max-width: 420px;">我们是 PH AI 社团的一群学生志愿者，一起做、一起维护这些工具。学生作品运行在独立域名，与主站登录状态完全隔离。</p>
-<span class="ok">所有工具运行正常</span>
-</div>
-<div class="col" style="flex: 1 1 140px;"><h4>使用</h4><a href="tools.html">工具</a><a href="#study">学习资源</a><a href="board.html">许愿池</a></div>
-<div class="col" style="flex: 1 1 140px;"><h4>参与</h4><a href="#submit">投稿</a><a href="#signup">参加工作坊</a><a href="#join">加入社团</a></div>
-<div class="col" style="flex: 1 1 140px;"><h4>关于</h4><a href="impact.html">影响力报告</a><a href="#rules">社区规范</a><a href="#privacy">隐私说明</a><a href="impact.html" lang="en">English</a></div>
-</div>
-</footer>
-<script src="assets/app.js" defer></script>
+          <!-- GPA -->
+          <div class="wb-panel" id="panel-gpa">
+            <div class="gpa-list">
+              <div id="gpa-rows"></div>
+              <div style="margin-top:4px">
+                <button type="button" class="btn btn-ghost btn-xs" id="gpa-add-btn" data-zh="+ 添加课程" data-en="+ Add course">+ 添加课程</button>
+              </div>
+            </div>
+            <div class="wb-right">
+              <div>
+                <div class="gpa-dual">
+                  <div class="gpa-stat">
+                    <small data-zh="加权 Weighted" data-en="Weighted">加权 Weighted</small>
+                    <strong id="gpa-weighted" style="color:var(--brand)">4.38</strong>
+                  </div>
+                  <div class="gpa-stat">
+                    <small data-zh="未加权 Unweighted" data-en="Unweighted">未加权 Unweighted</small>
+                    <strong id="gpa-unweighted">3.88</strong>
+                  </div>
+                </div>
+                <div class="advice-box" id="gpa-advice" style="margin-top:14px"></div>
+              </div>
+              <div class="wb-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="gpa-copy-btn" data-zh="复制" data-en="Copy">复制</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="gpa-reset-btn" data-zh="重置" data-en="Reset">重置</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Schedule Conflict Checker -->
+          <div class="wb-panel" id="panel-schedule">
+            <div class="sched-panel">
+              <div class="sched-picks" id="sched-picks"></div>
+              <div class="sched-grid" id="sched-grid"></div>
+            </div>
+            <div class="wb-right">
+              <div>
+                <div class="score-kicker">
+                  <span data-zh="冲突检测" data-en="Conflicts">冲突检测</span>
+                  <span id="sched-count-tag" class="tag tag-brand"></span>
+                </div>
+                <div class="score-hero">
+                  <span class="score-num" id="sched-conflict-num">1</span>
+                  <span class="score-denom" data-zh="处冲突" data-en="overlap">处冲突</span>
+                </div>
+                <div class="advice-box" id="sched-advice" style="margin-top:12px"></div>
+              </div>
+              <div class="wb-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="sched-fix-btn" data-zh="一键消除冲突" data-en="Auto-resolve">一键消除冲突</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Study Hub Snapshot -->
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="sec-title" data-zh="学习资料" data-en="Study Hub">学习资料</h2>
+          <a class="more-link" href="study.html" data-zh="全部 →" data-en="All →">全部 →</a>
+        </div>
+        <div class="catalog study-catalog" id="home-study-shelves"></div>
+      </div>
+    </section>
+
+    <!-- Campus Wishes Snapshot -->
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="sec-title" data-zh="许愿池" data-en="Campus Wishes">许愿池</h2>
+          <a class="more-link" href="board.html" data-zh="全部与投稿 →" data-en="All & submit →">全部与投稿 →</a>
+        </div>
+        <div class="catalog wish-catalog" id="home-wish-list"></div>
+      </div>
+    </section>
+
+    <!-- Contrast Impact Strip -->
+    <section class="section">
+      <div class="wrap">
+        <div class="loop-card">
+          <div>
+            <h2 data-zh="痛点立项，数据可查。" data-en="Student-built, measured honestly.">痛点立项，数据可查。</h2>
+            <a class="loop-link" href="impact.html" data-zh="Impact Report (EN) →" data-en="Impact Report →">Impact Report (EN) →</a>
+          </div>
+          <div class="loop-stats">
+            <div class="loop-stat">
+              <strong>0</strong>
+              <span data-zh="认证使用" data-en="Verified users">认证使用</span>
+            </div>
+            <div class="loop-stat">
+              <strong>2</strong>
+              <span data-zh="可用工具" data-en="Live tools">可用工具</span>
+            </div>
+            <div class="loop-stat">
+              <strong>0</strong>
+              <span data-zh="已解痛点" data-en="Wishes resolved">已解痛点</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-in">
+      <span>OpenPH · <span data-zh="预览版" data-en="Preview">预览版</span></span>
+      <div class="footer-links">
+        <a href="index.html" data-zh="工具" data-en="Tools">工具</a>
+        <a href="study.html" data-zh="资料" data-en="Study">资料</a>
+        <a href="board.html" data-zh="许愿池" data-en="Wishes">许愿池</a>
+        <a href="impact.html">Impact</a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a href="index.html" class="active" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+      <span data-zh="工具" data-en="Tools">工具</span>
+    </a>
+    <a href="study.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span data-zh="资料" data-en="Study">资料</span>
+    </a>
+    <a href="board.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+      <span data-zh="许愿池" data-en="Wishes">许愿池</span>
+    </a>
+    <a href="impact.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+      <span>Impact</span>
+    </a>
+  </nav>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+  <script src="assets/home.js"></script>
 </body>
 </html>
