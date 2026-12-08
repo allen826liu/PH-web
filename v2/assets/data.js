@@ -446,7 +446,7 @@ window.OPENPH_DATA = {
       time: { zh: "上学期", en: "Last semester" },
       verifiedVotes: 0,
       anonVotes: 0,
-      linkedTool: "index.html#workbench",
+      linkedTool: "tools.html#workbench",
       linkedToolTab: "schedule",
       zh: {
         title: "选课时只能把候选课表抄到纸上一格一格对时间冲突",
@@ -467,7 +467,7 @@ window.OPENPH_DATA = {
       time: { zh: "上学期", en: "Last semester" },
       verifiedVotes: 0,
       anonVotes: 0,
-      linkedTool: "index.html#workbench",
+      linkedTool: "tools.html#workbench",
       linkedToolTab: "ib",
       zh: {
         title: "算 IB 预估分、AP 5 分线和加权 GPA 每次都要找不同网站",

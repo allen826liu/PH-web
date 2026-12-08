@@ -64,7 +64,7 @@
       const st = STATUS_META[w.status] || STATUS_META.open;
       const btnCls = counts.userVote === "verified" ? "voted-verified" : (counts.userVote === "anon" ? "voted-anon" : "");
       const copy = w[lang];
-      const toolHref = w.linkedToolTab ? `index.html?tool=${w.linkedToolTab}#workbench` : (w.linkedTool || "");
+      const toolHref = w.linkedToolTab ? `tools.html?tool=${w.linkedToolTab}#workbench` : (w.linkedTool || "");
 
       return `
         <article class="wish-item" id="${w.id}">
