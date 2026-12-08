@@ -472,7 +472,7 @@
       html += `<div class="sr-group"><div class="sr-label">${t("校园工具", "Tools")}</div>`;
       tools.slice(0, 4).forEach((item) => {
         const copy = item[state.lang];
-        const href = item.href ? item.href : (item.workbenchTab ? `index.html?tool=${item.workbenchTab}#workbench` : "index.html#tools");
+        const href = item.href ? item.href : (item.workbenchTab ? `tools.html?tool=${item.workbenchTab}#workbench` : "tools.html");
         html += `<a class="sr-item" href="${href}" data-sr-tool="${item.workbenchTab || ""}">
           <div class="sr-item-l">
             <span class="mini-cover" style="${coverStyle(item.id)}" aria-hidden="true">${item.glyph}</span>
@@ -614,6 +614,8 @@
 
   const PAGE_SCRIPTS = {
     home: "assets/home.js",
+    tools: "assets/tools.js",
+    clubs: "assets/clubs.js",
     study: "assets/study.js",
     board: "assets/board.js"
   };
@@ -704,7 +706,7 @@
   }
 
   function prefetchSiblings() {
-    const pages = ["index.html", "study.html", "board.html", "impact.html"];
+    const pages = ["index.html", "study.html", "clubs.html", "tools.html", "board.html"];
     pages.forEach((p) => {
       const u = new URL(p, window.location.href);
       if (u.pathname !== window.location.pathname && !pageCache.has(u.pathname)) {
@@ -793,10 +795,7 @@
 
       syncActiveNav(targetUrl.pathname);
 
-      // Show/hide header Cmd+K trigger on subpages vs home
-      const kbdBtn = document.querySelector(".icon-btn.kbd-trigger");
       const pageName = document.body.dataset.page;
-      if (kbdBtn) kbdBtn.style.display = pageName === "home" ? "none" : "";
 
       // Respect Impact default English unless user explicitly switched
       const savedLang = localStorage.getItem(STORAGE.lang);
@@ -881,7 +880,11 @@
     "study-quick": 2,
     "ee-ia-tracker": 1,
     "club-fair-map": 5,
-    "formula-cards": 3
+    "formula-cards": 3,
+    "sec-study": 0,
+    "sec-clubs": 5,
+    "sec-tools": 4,
+    "sec-board": 1
   };
   function coverRecipe(id) {
     let i = COVER_BY_ID[id];
